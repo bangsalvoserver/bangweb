@@ -218,6 +218,7 @@ export type GameOptions = Partial<{
     prompt_target_immunity: boolean;
     allow_bot_rejoin: boolean;
     only_base_characters: boolean;
+    instant_initial_draw: boolean;
     scenario_deck_size: number;
     auto_resolve_timer: Milliseconds;
     damage_timer: Milliseconds;
