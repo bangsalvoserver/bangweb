@@ -2,7 +2,7 @@ import { UserId } from "../../../Model/ServerMessage";
 import { CardData, CardSign } from "./CardData";
 import { DeckType, GameFlag, PlayerFlag, PlayerPocketType, PlayerRole, PocketType, TablePocketType, TokenType } from "./CardEnums";
 import { getCardColor } from "./Filters";
-import { CardId, DeckShuffledUpdate, Duration, MoveCardUpdate, MoveTokensUpdate, MoveTrainUpdate, PlayerId } from "./GameUpdate";
+import { CardId, CardOrder, DeckShuffledUpdate, Duration, MoveCardUpdate, MoveTokensUpdate, MoveTrainUpdate, PlayerId } from "./GameUpdate";
 
 export type PocketId = { name: TablePocketType } | { name: PlayerPocketType, player: PlayerId } | null;
 
@@ -39,20 +39,28 @@ interface CardBase<T extends CardDeckOrData> {
 export type Card = CardBase<CardDeckOrData>;
 export type KnownCard = CardBase<CardData>;
 
+export function getCardDataImage({name, image, deck, sign}: CardData): CardImage {
+    return {
+        name,
+        image: image.includes('/') ? image : `${deck}/${image}`,
+        sign: sign.rank !== 'none' && sign.suit !== 'none' ? sign : undefined
+    };
+}
+
 export function getCardImage(card: Card): CardImage | undefined {
-    if (isCardKnown(card)) {
-        const {name, image, deck, sign} = card.cardData;
-        return {
-            name,
-            image: image.includes('/') ? image : `${deck}/${image}`,
-            sign: sign.rank !== 'none' && sign.suit !== 'none' ? sign : undefined
-        };
+    if (isCardKnown(card)) return getCardDataImage(card.cardData);
+}
+
+export function getCardDataBackface({ deck }: { deck: DeckType }): CardImage {
+    if (['none', 'legends', 'locomotive'].includes(deck)) {
+        return { image: '' };
+    } else {
+        return { image: 'backface/' + deck };
     }
-    return undefined;
-};
+}
 
 export function getCardBackface(card: Card): CardImage {
-    return { image: 'backface/' + card.cardData.deck };
+    return getCardDataBackface(card.cardData);
 }
 
 export function *getPlayerCubes(table: GameTable, player: Player) {
@@ -173,6 +181,8 @@ export interface GameTable {
     myUserId: UserId;
     self_player?: PlayerId;
 
+    cardData: Record<CardOrder, CardData>;
+
     players: PlayerRecord;
     cards: CardRecord;
     
@@ -194,6 +204,8 @@ export interface GameTable {
 export function newGameTable(myUserId: UserId): GameTable {
     return {
         myUserId,
+
+        cardData: {},
         
         players: {},
         cards: {},
@@ -215,6 +227,13 @@ export function newGameTable(myUserId: UserId): GameTable {
 
 export function getTablePocket(table: GameTable, pocket: TablePocketType) {
     return table.pockets[pocket] ?? [];
+}
+
+export function getCardData(table: GameTable, order: CardOrder): CardData {
+    if (order in table.cardData) {
+        return table.cardData[order];
+    }
+    throw new Error(`CardData not found: ${order}`);
 }
 
 export function getCard(table: GameTable, id: CardId): Card {
