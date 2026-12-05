@@ -1,10 +1,12 @@
 import { Milliseconds, UserId } from "../../../Model/ServerMessage";
 import { Container, ContainerKey, parseContainer } from "../../../Utils/ArrayUtils";
 import { Empty } from "../../../Utils/UnionUtils";
-import { CardData, CardSign, EffectListType } from "./CardData";
+import { CardData, EffectListType } from "./CardData";
 import { DeckType, ExpansionType, GameFlag, PlayerFlag, PlayerRole, PocketType, SoundId, TokenType } from "./CardEnums";
+import { Card } from "./GameTable";
 
 export type CardId = number;
+export type CardOrder = number;
 export type PlayerId = number;
 
 export interface Duration {
@@ -12,17 +14,55 @@ export interface Duration {
 }
 
 export type FormatArg = 
-    { integer: number } |
-    { card: { name?: string, sign?: CardSign }} |
-    { player: PlayerId };
+    { type: 'number', value: number } |
+    { type: 'order', value: CardOrder } |
+    { type: 'card', value: Card } |
+    { type: 'player', value: PlayerId };
 
 export interface GameString {
-    format_str: string;
-    format_args: FormatArg[];
+    format: string;
+    args: FormatArg[];
+}
+
+export type RawGameString = string;
+
+export function parseGameString(rawString: RawGameString): GameString {
+    const parts = rawString.split(';');
+    if (parts.length === 0) {
+        throw new Error('Invalid GameString')
+    }
+    const args: FormatArg[] = [];
+    for (let i=1; i<parts.length; ++i) {
+        const part = parts[i];
+        if (part.length === 0) {
+            throw new Error('Invalid GameString format arg: ' + part);
+        }
+        const type = part[0];
+        const value = parseInt(part.substring(1));
+        if (isNaN(value)) {
+            throw new Error('Invalid GameString format arg: ' + part);
+        }
+        switch (type) {
+        case 'n':
+            args.push({ type: 'number', value });
+            break;
+        case 'c':
+            args.push({ type: 'order', value });
+            break;
+        case 'p':
+            args.push({ type: 'player', value });
+            break;
+        }
+    }
+    return { format: parts[0], args };
+}
+
+export interface CardDataUpdate {
+    order: CardOrder;
+    data: CardData;
 }
 
 export interface PreloadAssets {
-    images: string[];
     sounds: string[];
 }
 
@@ -75,7 +115,7 @@ export interface DeckShuffledUpdate {
 
 export interface ShowCardUpdate {
     card: CardId;
-    info: CardData;
+    order: CardOrder;
 }
 
 export interface HideCardUpdate {
@@ -85,7 +125,7 @@ export interface HideCardUpdate {
 export interface ExchangeCardUpdate {
     card: CardId;
     new_card: CardId;
-    info: CardData;
+    order: CardOrder;
 }
 
 export interface TapCardUpdate {
@@ -163,18 +203,13 @@ export interface PlayableCardInfo {
     context: EffectContext | null;
 }
 
-export interface UnknownCards {
-    card: CardId;
-    info: CardData;
-}
-
 interface RequestStatusBase<K extends ContainerKey> {
     origin_card: CardId | null;
     origin: PlayerId | null;
     target: PlayerId | null;
-    status_text: GameString;
+    status_text: { 'array': RawGameString, 'set': GameString }[K];
     respond_cards: PlayableCardInfo[];
-    unknown_cards: UnknownCards[];
+    unknown_cards: ShowCardUpdate[];
     highlight_cards: Container<K, CardId>;
     distances: PlayerDistances;
     target_set_players: Container<K, PlayerId>;
@@ -188,6 +223,7 @@ export type RequestStatusArgs = RequestStatusBase<'array'>;
 export function parseRequestStatus(request: RequestStatusArgs): RequestStatus {
     return {
         ...request,
+        status_text: parseGameString(request.status_text),
         highlight_cards: parseContainer(request.highlight_cards),
         target_set_players: parseContainer(request.target_set_players),
         target_set_cards: parseContainer(request.target_set_cards)
@@ -196,7 +232,7 @@ export function parseRequestStatus(request: RequestStatusArgs): RequestStatus {
 
 export interface StatusReady {
     play_cards: PlayableCardInfo[];
-    unknown_cards: UnknownCards[];
+    unknown_cards: ShowCardUpdate[];
     distances: PlayerDistances;
 }
 
@@ -229,6 +265,7 @@ export type GameOptions = Partial<{
 }>;
 
 export type GameTableUpdate = 
+    { add_card_data: CardDataUpdate } |
     { add_cards: AddCardsUpdate } |
     { remove_cards: RemoveCardsUpdate } |
     { player_add: PlayerAddUpdate } |
@@ -264,9 +301,9 @@ export type TableUpdate = GameTableUpdate | SyntheticTableUpdate;
 
 export type GameStateUpdate = 
     { preload_assets: PreloadAssets } |
-    { game_error: GameString } |
-    { game_log: GameString } |
-    { game_prompt: GameString } |
+    { game_error: RawGameString } |
+    { game_log: RawGameString } |
+    { game_prompt: RawGameString } |
     { play_sound: SoundId } |
     { request_status: RequestStatusArgs } | 
     { status_ready: StatusReadyArgs } |

@@ -3,7 +3,7 @@ import { mapLast } from "../../../Utils/ArrayUtils";
 import { Empty, createContextUnionReducer } from "../../../Utils/UnionUtils";
 import { CardTarget } from "./CardTarget";
 import { cardHasTag } from "./Filters";
-import { Card, GameTable, KnownCard, Player, getCard, isCardKnown } from "./GameTable";
+import { Card, GameTable, KnownCard, Player, getCard, getCardData, isCardKnown } from "./GameTable";
 import targetDispatch from "./TargetDispatch";
 import { GamePrompt, RequestStatusUnion, TargetSelection, TargetSelector, TargetSelectorMode, getAllPlayableCards, getModifierContext, getTargetSelectorStatus, isCardCurrent, isCardPlayable, isResponse, newTargetSelector } from "./TargetSelector";
 
@@ -53,22 +53,22 @@ function setSelectorMode(selector: TargetSelector, mode: TargetSelectorMode): Ta
     return { ...selector, mode };
 }
 
-function getKnownCard(selector: TargetSelector, card: Card): KnownCard {
+function getKnownCard(table: GameTable, selector: TargetSelector, card: Card): KnownCard {
     if (isCardKnown(card)) {
         return card;
     }
-    for (const { card: cardId, info: cardData } of selector.request?.unknown_cards ?? []) {
+    for (const { card: cardId, order } of selector.request?.unknown_cards ?? []) {
         if (cardId === card.id) {
-            return { ...card, cardData };
+            return { ...card, cardData: getCardData(table, order) };
         }
     }
     throw new Error('Could not find card ' + card.id + ' in current request');
 }
 
-function newTargetSelection(selector: TargetSelector, card: Card): TargetSelection {
+function newTargetSelection(table: GameTable, selector: TargetSelector, card: Card): TargetSelection {
     for (const { card: playableCard, effect_list, isModifier } of getAllPlayableCards(selector)) {
         if (playableCard === card.id) {
-            return { card: getKnownCard(selector, card), targets: [], effect_list, isModifier };
+            return { card: getKnownCard(table, selector, card), targets: [], effect_list, isModifier };
         }
     }
     throw new Error('Could not create TargetSelection');
@@ -91,7 +91,7 @@ function handlePreselect(table: GameTable, selector: TargetSelector): TargetSele
             return handleAutoTargets(table, {
                 ...selector,
                 mode: 'preselect',
-                preselection: newTargetSelection(selector, preselectCard)
+                preselection: newTargetSelection(table, selector, preselectCard)
             });
         }
     }
@@ -166,7 +166,7 @@ function handleAutoTargets(table: GameTable, selector: TargetSelector): TargetSe
 }
 
 function handleSelectPlayingCard(table: GameTable, selector: TargetSelector, card: Card): TargetSelector {
-    const selection = newTargetSelection(selector, card);
+    const selection = newTargetSelection(table, selector, card);
     if (selection.isModifier) {
         return handleAutoTargets(table, {
             ...selector,

@@ -3,12 +3,28 @@ import useEvent from "react-use-event-hook";
 import { getCardUrl } from "../Scenes/Game/CardView";
 import { PLAYER_ROLES, SoundId } from "../Scenes/Game/Model/CardEnums";
 import { PreloadAssets } from "../Scenes/Game/Model/GameUpdate";
-import makeMapCache from "./MapCache";
 import { loadAudio, loadImage } from "./FileUtils";
 import { getRoleImage } from "../Scenes/Game/RoleView";
 
-const loadCardImage = makeMapCache((name: string) => loadImage(getCardUrl(name)));
-const loadGameSound = makeMapCache((name: SoundId) => loadAudio(`/sounds/${name}.mp3`));
+const cardImageCache = new Map<string, Promise<HTMLImageElement>>();
+export function loadCardImage(name: string) {
+    let value = cardImageCache.get(name);
+    if (value === undefined) {
+        value = loadImage(getCardUrl(name));
+        cardImageCache.set(name, value);
+    }
+    return value;
+}
+
+const soundCache = new Map<SoundId, Promise<HTMLAudioElement>>();
+export function loadGameSound(name: SoundId) {
+    let value = soundCache.get(name);
+    if (value === undefined) {
+        value = loadAudio(`/sounds/${name}.mp3`);
+        soundCache.set(name, value);
+    }
+    return value;
+}
 
 export function usePlaySound(muteSounds: boolean = false) {
     const currentAudio = useRef<HTMLAudioElement>();
@@ -51,13 +67,20 @@ async function asyncTimer(timeout: number): Promise<void> {
 
 const PRELOAD_TIMEOUT = 10000;
 
-export async function preloadAssets({ images, sounds }: PreloadAssets) {
+export async function preloadAssets({ sounds }: PreloadAssets) {
+    for (const role of PLAYER_ROLES) {
+        loadCardImage(getRoleImage(role));
+    }
+    for (const sound of sounds) {
+        loadGameSound(sound);
+    }
+
+    const allPromises: Promise<HTMLElement>[] = [];
+    cardImageCache.forEach(promise => allPromises.push(promise));
+    soundCache.forEach(promise => allPromises.push(promise));
+
     return Promise.race([
-        Promise.allSettled([
-            ...PLAYER_ROLES.map(role => loadCardImage(getRoleImage(role))),
-            ...images.map(loadCardImage),
-            ...sounds.map(loadGameSound)
-        ]),
+        Promise.allSettled(allPromises),
         asyncTimer(PRELOAD_TIMEOUT)
     ]);
 }
