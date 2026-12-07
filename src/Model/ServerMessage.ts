@@ -1,5 +1,5 @@
 import { GameOptions, GameUpdate } from "../Scenes/Game/Model/GameUpdate";
-import { Container, ContainerKey, parseContainer } from "../Utils/ArrayUtils";
+import { Container, ParseState, parseContainer } from "../Utils/ArrayUtils";
 import { Empty } from "../Utils/UnionUtils";
 
 export type LobbyId = number;
@@ -40,7 +40,7 @@ export type LobbyChatFlag = 'is_read' | 'translated';
 
 export type LobbyUserFlag = 'disconnected' | 'lobby_owner' | 'spectator' | 'muted';
 
-interface UserValueBase<K extends ContainerKey> {
+interface UserValueBase<K extends ParseState> {
     user_id: UserId;
     username: string;
     propic: string | null;
@@ -48,10 +48,10 @@ interface UserValueBase<K extends ContainerKey> {
     lifetime: Milliseconds;
 }
 
-export type UserValue = UserValueBase<'set'>;
-export type UserValueArgs = UserValueBase<'array'>;
+export type RawUserValue = UserValueBase<'raw'>;
+export type UserValue = UserValueBase<'parsed'>;
 
-export function parseUserValue(user: UserValueArgs): UserValue {
+export function parseUserValue(user: RawUserValue): UserValue {
     return { ...user, flags: parseContainer(user.flags) };
 }
 
@@ -60,17 +60,17 @@ export type LobbyChatArg =
     {integer: number} |
     {string: string};
 
-interface ChatMessageBase<K extends ContainerKey> {
+interface ChatMessageBase<K extends ParseState> {
     user_id: number;
     message: string;
     args: LobbyChatArg[];
     flags: Container<K, LobbyChatFlag>;
 }
 
-export type ChatMessage = ChatMessageBase<'set'>;
-export type ChatMessageArgs = ChatMessageBase<'array'>;
+export type RawChatMessage = ChatMessageBase<'raw'>;
+export type ChatMessage = ChatMessageBase<'parsed'>;
 
-export function parseChatMessage(message: ChatMessageArgs): ChatMessage {
+export function parseChatMessage(message: RawChatMessage): ChatMessage {
     return { ...message, flags: parseContainer(message.flags) };
 }
 
@@ -86,8 +86,8 @@ export type ServerMessage =
     {lobby_entered: LobbyEntered} |
     {lobby_game_options: GameOptions} |
     {lobby_removed: LobbyRemoved} |
-    {lobby_user_update: UserValueArgs} |
+    {lobby_user_update: RawUserValue} |
     {lobby_kick: Empty} |
-    {lobby_chat: ChatMessageArgs} |
+    {lobby_chat: RawChatMessage} |
     {game_update: GameUpdate} |
     {game_started: GameStarted};

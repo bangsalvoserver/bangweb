@@ -1,5 +1,5 @@
 import { Milliseconds, UserId } from "../../../Model/ServerMessage";
-import { Container, ContainerKey, parseContainer } from "../../../Utils/ArrayUtils";
+import { Container, ParseState, parseContainer } from "../../../Utils/ArrayUtils";
 import { Empty } from "../../../Utils/UnionUtils";
 import { CardData, EffectListType } from "./CardData";
 import { DeckType, ExpansionType, GameFlag, PlayerFlag, PlayerRole, PocketType, SoundId, TokenType } from "./CardEnums";
@@ -203,11 +203,11 @@ export interface PlayableCardInfo {
     context: EffectContext | null;
 }
 
-interface RequestStatusBase<K extends ContainerKey> {
+interface RequestStatusBase<K extends ParseState> {
     origin_card: CardId | null;
     origin: PlayerId | null;
     target: PlayerId | null;
-    status_text: { 'array': RawGameString, 'set': GameString }[K];
+    status_text: { raw: RawGameString, parsed: GameString }[K];
     respond_cards: PlayableCardInfo[];
     unknown_cards: ShowCardUpdate[];
     highlight_cards: Container<K, CardId>;
@@ -217,10 +217,10 @@ interface RequestStatusBase<K extends ContainerKey> {
     timer: TimerStatusArgs | null;
 }
 
-export type RequestStatus = RequestStatusBase<'set'>;
-export type RequestStatusArgs = RequestStatusBase<'array'>;
+export type RawRequestStatus = RequestStatusBase<'raw'>;
+export type RequestStatus = RequestStatusBase<'parsed'>;
 
-export function parseRequestStatus(request: RequestStatusArgs): RequestStatus {
+export function parseRequestStatus(request: RawRequestStatus): RequestStatus {
     return {
         ...request,
         status_text: parseGameString(request.status_text),
@@ -236,9 +236,9 @@ export interface StatusReady {
     distances: PlayerDistances;
 }
 
-export type StatusReadyArgs = StatusReady;
+export type RawStatusReady = StatusReady;
 
-export function parseStatusReady(request: StatusReadyArgs): StatusReady {
+export function parseStatusReady(request: RawStatusReady): StatusReady {
     return request;
 }
 
@@ -305,8 +305,8 @@ export type GameStateUpdate =
     { game_log: RawGameString } |
     { game_prompt: RawGameString } |
     { play_sound: SoundId } |
-    { request_status: RequestStatusArgs } | 
-    { status_ready: StatusReadyArgs } |
+    { request_status: RawRequestStatus } | 
+    { status_ready: RawStatusReady } |
     { status_clear: Empty } |
     { clear_logs: Empty };
 
