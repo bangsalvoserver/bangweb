@@ -11,6 +11,7 @@ export function loadCardImage(name: string) {
     let value = cardImageCache.get(name);
     if (value === undefined) {
         value = loadImage(getCardUrl(name));
+        value.catch(() => cardImageCache.delete(name));
         cardImageCache.set(name, value);
     }
     return value;
@@ -21,6 +22,7 @@ export function loadGameSound(name: SoundId) {
     let value = soundCache.get(name);
     if (value === undefined) {
         value = loadAudio(`/sounds/${name}.mp3`);
+        value.catch(() => soundCache.delete(name));
         soundCache.set(name, value);
     }
     return value;
