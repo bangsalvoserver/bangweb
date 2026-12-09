@@ -1,10 +1,10 @@
 import { countIf } from "../../../Utils/ArrayUtils";
 import { CardSuit } from "./CardEnums";
 import { CardEffect, CardEffectOf, CardTarget, CardTargetArgs, CardTargetGenerated, CardTargetTypes, PlayerTargetArgs, TargetType } from "./CardTarget";
-import { calcPlayerDistance, checkCardFilter, checkPlayerFilter, getCardColor, getCardOwner, getCardPocket, getCardSign, isBangCard, isMissedCard, isAlive } from "./Filters";
+import { calcPlayerDistance, checkCardFilter, checkPlayerFilter, getCardColor, getCardOwner, getCardPocket, getCardSign, isAlive, isBangCard, isMissedCard } from "./Filters";
 import { Card, GameTable, getCard, getCubeCount, getPlayer, getPlayerCubes, getPlayerPocket, Player } from "./GameTable";
 import { CardId } from "./GameUpdate";
-import { countSelectableCubes, countSelectedCubes, getModifierContext, isPlayerSkipped, TargetSelector } from "./TargetSelector";
+import { countSelectableCubes, countSelectedCubes, getModifierContext, isCardSelected, isPlayerSelected, isPlayerSkipped, TargetSelector } from "./TargetSelector";
 
 interface BuildAutoTarget<
     TargetValueType = CardTarget | undefined,
@@ -133,17 +133,19 @@ const isHandSelected = (target: Card, value: Card) => {
     return target.id === value.id;
 };
 
-const isValidPlayerTarget = <T>(table: GameTable, selector: TargetSelector, target: T, effect: PlayerTargetArgs, player: Player) => {
-    return checkPlayerFilter(table, selector, effect.player_filter, player);
+const checkPlayerTarget = (table: GameTable, selector: TargetSelector, effect: PlayerTargetArgs, player: Player) => {
+    return !isPlayerSelected(selector, player)
+        && checkPlayerFilter(table, selector, effect.player_filter, player);
 };
 
-const isValidCardTarget = <T>(table: GameTable, selector: TargetSelector, target: T, effect: CardTargetArgs, card: Card) => {
+const checkCardTarget = (table: GameTable, selector: TargetSelector, effect: CardTargetArgs, card: Card) => {
     const player = getCardOwner(card);
-    return (!player || checkPlayerFilter(table, selector, effect.player_filter, getPlayer(table, player)))
+    return !isCardSelected(selector, card)
+        && (!player || checkPlayerFilter(table, selector, effect.player_filter, getPlayer(table, player)))
         && checkCardFilter(table, selector, effect.card_filter, card);
 };
 
-const isValidCubeTarget = <T>(table: GameTable, selector: TargetSelector, target: T, effect: CardEffect, card: Card) => {
+const checkCubeTarget = (table: GameTable, selector: TargetSelector, card: Card) => {
     return getCardOwner(card) === table.self_player
         && getCubeCount(card) > countSelectedCubes(table, selector, card);
 };
@@ -153,11 +155,12 @@ const getValidCardTargets = (table: GameTable, selector: TargetSelector, effect:
         .filter(player => checkPlayerFilter(table, selector, effect.player_filter, player))
         .flatMap(player => getPlayerPocket(player, 'player_hand').concat(getPlayerPocket(player, 'player_table')))
         .map(card => getCard(table, card))
-        .filter(card => checkCardFilter(table, selector, effect.card_filter, card));
+        .filter(card => !isCardSelected(selector, card) && checkCardFilter(table, selector, effect.card_filter, card));
 };
 
 const checkAdjacentPlayers = (table: GameTable, selector: TargetSelector, target1: Player, target2: Player, max_distance: number) => {
     return target1.id !== target2.id && target2.id !== table.self_player
+        && !isPlayerSelected(selector, target2)
         && isAlive(target2)
         && calcPlayerDistance(table, selector, target1.id, target2.id) <= max_distance;
 };
@@ -186,15 +189,15 @@ const targetDispatch = buildDispatch({
     player: {
         isPlayerSelected: checkId,
         appendPlayerTarget: (table, selector, target, effect, player) => player,
-        isValidPlayerTarget,
+        isValidPlayerTarget: (table, selector, target, effect, player) => checkPlayerTarget(table, selector, effect, player),
         generateTarget: target => target.id,
     },
     conditional_player: {
         isPlayerSelected: (target, player) => target?.id === player.id,
         appendPlayerTarget: (table, selector, target, effect, player) => player,
-        isValidPlayerTarget,
+        isValidPlayerTarget: (table, selector, target, effect, player) => checkPlayerTarget(table, selector, effect, player),
         buildAutoTarget: (table, selector, effect) => {
-            if (table.visible_players.every(target => !checkPlayerFilter(table, selector, effect.player_filter, getPlayer(table, target)))) {
+            if (table.visible_players.every(target => !checkPlayerTarget(table, selector, effect, getPlayer(table, target)))) {
                 return null;
             }
         },
@@ -213,7 +216,7 @@ const targetDispatch = buildDispatch({
             if (players.length === 1) {
                 return checkAdjacentPlayers(table, selector, players[0], player, effect.max_distance);
             } else {
-                return checkPlayerFilter(table, selector, effect.player_filter, player);
+                return checkPlayerTarget(table, selector, effect, player);
             }
         },
         buildAutoTarget: (table, selector, effect) => ({ players: [], finished: false }),
@@ -223,11 +226,11 @@ const targetDispatch = buildDispatch({
         appendCardTarget: (table, selector, {cubes, max_cubes, players}, effect, card) => ({ cubes: cubes.concat(card), max_cubes, players }),
         appendPlayerTarget: (table, selector, {cubes, max_cubes, players}, effect, player) => ({ cubes, max_cubes, players: players.concat(player) }),
         isValidCubeTarget: (table, selector, {cubes, max_cubes }, effect, card) => {
-            return cubes.length !== max_cubes && isValidCubeTarget(table, selector, cubes, effect, card);
+            return cubes.length !== max_cubes && checkCubeTarget(table, selector, card);
         },
         isValidPlayerTarget: (table, selector, {cubes, players}, effect, player) => {
             return cubes.length + effect.extra_players > players.length
-                && isValidPlayerTarget(table, selector, players, effect, player);
+                && checkPlayerTarget(table, selector, effect, player);
         },
         getCubesSelected: ({cubes}, cubeSlot, card) => countIds(cubes, card),
         isPlayerSelected: ({players}, player) => containsId(players, player),
@@ -236,7 +239,7 @@ const targetDispatch = buildDispatch({
         confirmSelection: ({cubes, players}) => ({cubes, max_cubes: cubes.length, players}),
         buildAutoTarget: (table, selector, effect) => {
             const cubeCount = countSelectableCubes(table, selector);
-            const numPlayers = countIf(table.visible_players, target => checkPlayerFilter(table, selector, effect.player_filter, getPlayer(table, target)));
+            const numPlayers = countIf(table.visible_players, target => checkPlayerTarget(table, selector, effect, getPlayer(table, target)));
             const max_cubes = Math.min(cubeCount, numPlayers - effect.extra_players);
             return {cubes:[], max_cubes, players:[]};
         },
@@ -245,19 +248,19 @@ const targetDispatch = buildDispatch({
     random_if_hand_card: {
         isCardSelected: isHandSelected,
         appendCardTarget: (table, selector, target, effect, card) => card,
-        isValidCardTarget,
+        isValidCardTarget: (table, selector, target, effect, card) => checkCardTarget(table, selector, effect, card),
         generateTarget: card => card.id,
     },
     card: {
         isCardSelected: checkId,
         appendCardTarget: (table, selector, target, effect, card) => card,
-        isValidCardTarget,
+        isValidCardTarget: (table, selector, target, effect, card) => checkCardTarget(table, selector, effect, card),
         generateTarget: card => card.id,
     },
     extra_card: {
         isCardSelected: (target, card) => target?.id === card.id,
         appendCardTarget: (table, selector, target, effect, card) => card,
-        isValidCardTarget,
+        isValidCardTarget: (table, selector, target, effect, card) => checkCardTarget(table, selector, effect, card),
         buildAutoTarget: (table, selector, effect) => {
             if (getModifierContext(selector, 'repeat_card')) {
                 return null;
@@ -276,13 +279,13 @@ const targetDispatch = buildDispatch({
         isCardSelected: containsId,
         appendCardTarget: (table, selector, target, effect, card) => (target ?? []).concat(card),
         isSelectionFinished: (target, effect) => target.length === effect.ncards,
-        isValidCardTarget,
+        isValidCardTarget: (table, selector, target, effect, card) => checkCardTarget(table, selector, effect, card),
         generateTarget: mapIds,
     },
     max_cards: reservedDispatch({
         isCardSelected: ({ cards }, card) => containsId(cards, card),
         appendCardTarget: (table, selector, { cards, max_cards }, effect, card) => ({ cards: cards.concat(card), max_cards }),
-        isValidCardTarget,
+        isValidCardTarget: (table, selector, target, effect, card) => checkCardTarget(table, selector, effect, card),
         isSelectionConfirmable: ({ cards }, effect) => effect.confirmable && cards.length !== 0,
         isSelectionFinished: ({ cards, max_cards }, effect) => cards.length === max_cards,
         confirmSelection: ({ cards }) => ({ cards, max_cards: cards.length }),
@@ -307,7 +310,7 @@ const targetDispatch = buildDispatch({
             }
         },
         isSelectionFinished: ({ cards, state }, effect) => state === 'finished' || cards.length === effect.ncards,
-        isValidCardTarget,
+        isValidCardTarget: (table, selector, target, effect, card) => checkCardTarget(table, selector, effect, card),
         isSelectionConfirmable: ({ state }) => state === 'bang',
         confirmSelection: ({ cards }) => ({ cards, state: 'finished' }),
         generateTarget: ({ cards }) => mapIds(cards),
@@ -435,14 +438,14 @@ const targetDispatch = buildDispatch({
     }),
     select_cubes: {
         appendCardTarget: (table, selector, target, effect, card) => (target ?? []).concat(card),
-        isValidCubeTarget,
+        isValidCubeTarget: (table, selector, target, effect, card) => checkCubeTarget(table, selector, card),
         getCubesSelected: (cubes, cubeSlot, card) => countIds(cubes, card),
         isSelectionFinished: (cards, effect) => cards.length === effect.ncubes,
         generateTarget: mapIds,
     },
     select_cubes_repeat: reservedDispatch({
         appendCardTarget: (table, selector, { cubes, max_cubes }, effect, card) => ({ cubes: cubes.concat(card), max_cubes }),
-        isValidCubeTarget,
+        isValidCubeTarget: (table, selector, target, effect, card) => checkCubeTarget(table, selector, card),
         getCubesSelected: ({ cubes }, cubeSlot, card) => countIds(cubes, card),
         isSelectionConfirmable: ({ cubes }, effect) => cubes.length % effect.ncubes === 0,
         isSelectionFinished: ({ cubes, max_cubes }) => cubes.length === max_cubes,
