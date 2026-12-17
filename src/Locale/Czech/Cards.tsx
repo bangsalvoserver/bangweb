@@ -9,12 +9,12 @@ export const CARDS: CardRegistry = {
     },
     DYNAMITE: {
         name: "Dynamit",
-        description: <>Ztrácíš 3 životy. Jinak pošli <i>Dynamite</i> hráči po své levici.</>,
+        description: <>Ztrácíš 3 životy. Jinak pošli <i>Dynamit</i> hráči po své levici.</>,
         descriptionClass: "draw-description",
     },
     SCOPE: {
         name: "Hledí",
-        description: <>Všichni ostatní hráči se pro tebe nachází ve vzdálenosti o 1 menší.</>
+        description: <>Všichni ostatní hráči se pro tebe nacházejí ve vzdálenosti o 1 menší.</>
     },
     MUSTANG: {
         name: "Mustang",
@@ -41,7 +41,7 @@ export const CARDS: CardRegistry = {
     VOLCANIC: {
         name: "Volcanic",
         hideTitle: true,
-        description: <>Ve svém tahu můžeš zahrát libovolný počet karet <i>BANG!</i></>,
+        description: <>Ve svém tahu můžeš zahrát libovolný počet karet <i>BANG!</i>.</>,
         descriptionClass: "weapon-description",
     },
     WINCHESTER: {
@@ -67,7 +67,7 @@ export const CARDS: CardRegistry = {
         description: <>Vyzvaný hráč může odhodit 1 kartu <i>BANG!</i>, potom vyzývající, a takto se střídají. Ten, kdo jako první <i>BANG!</i> neodhodí, ztrácí 1 život.</>
     },
     GENERAL_STORE: {
-        name: "Hokynářsví",
+        name: "Hokynářství",
         description: <>Otoč tolik vrchních karet z balíčku, kolik je nevyřazených hráčů. Každý hráč si vezme jednu kartu.</>
     },
     GATLING: {
@@ -75,7 +75,7 @@ export const CARDS: CardRegistry = {
     },
     INDIANS: {
         name: "Indiáni!",
-        description: <>Všichni ostatní hráči mohou odhodit kartu <i>BANG!</i> jinak ztrácí 1 život.</>
+        description: <>Všichni ostatní hráči mohou odhodit kartu <i>BANG!</i>, jinak ztrácejí 1 život.</>
     },
     MISSED: {
         name: "Vedle!"
@@ -96,7 +96,7 @@ export const CARDS: CardRegistry = {
 
     BINOCULAR: {
         name: "Dalekohled",
-        description: <>Všichni ostatní hráči se pro tebe nachází ve vzdálenosti o 1 menší.</>
+        description: <>Všichni ostatní hráči se pro tebe nacházejí ve vzdálenosti o 1 menší.</>
     },
     HIDEOUT: {
         name: "Skrýš",
@@ -193,7 +193,7 @@ export const CARDS: CardRegistry = {
     LEMAT_2: {
         name: "Lemat",
         hideTitle: true,
-        description: <>Během svého tahu můžeš zahrát libovolné karty z ruky (kromě Vedle!) jako karty <i>BANG!</i></>,
+        description: <>Během svého tahu můžeš zahrát libovolné karty z ruky (kromě <i>Vedle!</i>) jako karty <i>BANG!</i></>,
         descriptionClass: "weapon-description",
     },
     RATTLESNAKE: {
@@ -219,15 +219,15 @@ export const CARDS: CardRegistry = {
     },
     ESCAPE: {
         name: "Útěk",
-        description: <>Může být hráno mimo tah. Vyhni se efektu hnědé karty (kromě karty <i>BANG!</i>), jejímž jsi jedním z cílů.</>
+        description: <>Může být hráno mimo tah. Vyhni se efektu hnědé karty (kromě karty <i>BANG!</i>), jejíchž jsi jedním z cílů.</>
     },
     ESCAPE_2: {
         name: "Útěk",
-        description: <>Pokud jsi jediným cílem nějaké karty (kromě <i>BANG!</i>), můžeš ji zrušit.</>
+        description: <>Pokud jsi jediným cílem hnědé karty (kromě <i>BANG!</i>), můžeš ji zrušit.</>
     },
     AIM: {
         name: "Dvojitá rána",
-        description: <>Zahraj tuto kartu současně s kartou <i>BANG!</i> Pokud není tento <i>BANG!</i> zrušen, ztrácí zasažený hráč 2 životy. Ke zrušení stačí 1 efekt Vedle!</>
+        description: <>Zahraj tuto kartu současně s kartou <i>BANG!</i>. Pokud není tento <i>BANG!</i> zrušen, ztrácí zasažený hráč 2 životy. Ke zrušení stačí 1 efekt <i>Vedle!</i>.</>
     },
     POKER: {
         name: "Poker",
@@ -241,7 +241,7 @@ export const CARDS: CardRegistry = {
     },
     SAVED: {
         name: "Obětavý skok",
-        description: <>Může být hráno mimo tah. Zabraň tomu, že jiný hráč ztratí 1 život. Pokud přežije, lízni si 2 karty z jeho ruky nebo z balíčku (tvá volba).</>
+        description: <>Může být hráno mimo tah. Zabraň tomu, aby jiný hráč ztratil 1 život. Pokud přežije, lízni si 2 karty z jeho ruky nebo z balíčku (tvá volba).</>
     },
     SAVED_2: {
         name: "Obětavý skok",
@@ -250,7 +250,7 @@ export const CARDS: CardRegistry = {
     },
     FANNING: {
         name: "Rozstříštěná kulka",
-        description: <>Počítá se do limitu 1 karty <i>BANG!</i> za tah. Prvním cílem efektu BANG! se stává nejprve 1 hráč podle běžných pravidel a poté 1 další hráč, který je od prvního ve vzdálenosti 1 (kromě tebe), je-li to možné.</>,
+        description: <>Počítá se do limitu 1 karty <i>BANG!</i> za tah. Prvním cílem efektu <i>BANG!</i> se stává nejprve 1 hráč podle běžných pravidel a poté 1 další hráč, který je od prvního ve vzdálenosti 1 (kromě tebe), je-li to možné.</>,
         descriptionClass: "card-description text-smallest line-smaller"
     },
     TOMAHAWK: {
@@ -284,12 +284,12 @@ export const CARDS: CardRegistry = {
     },
     QUICK_SHOT: {
         name: "Rychlopalba",
-        description: <>Použij efekt BANG! na jiného hráče.</>,
+        description: <>Použij efekt <i>BANG!</i> na jiného hráče.</>,
         descriptionClass: "cube-description"
     },
     FLINTLOCK: {
         name: "Křesadlovka",
-        description: <>Pokud je tato karta zrušena, cezmi si ji zpět do ruky.</>,
+        description: <>Pokud je tato karta zrušena, vezmi si ji zpět do ruky.</>,
         descriptionClass: "cube-description-lower"
     },
     ARROW: {
@@ -338,7 +338,7 @@ export const CARDS: CardRegistry = {
     },
     BOMB: {
         name: "Bomba",
-        description: <>Na začátku svého tahu sejmi:<br/>♥ ♦ = pošli <i>Bombu</i> jinému hráči.<br/>♣ ♠=odhoď z této karty 2 📦: pokud to nemůžeš udělat, ztrácíš 2 životy.</>,
+        description: <>Na začátku svého tahu sejmi:<br/>♥ ♦ = pošli <i>Bombu</i> jinému hráči.<br/>♣ ♠ = odhoď z této karty 2 📦; pokud to nemůžeš udělat, ztrácíš 2 životy.</>,
         descriptionClass: "card-description-higher text-smaller"
     },
     BUNTLINE_SPECIAL: {
@@ -349,7 +349,7 @@ export const CARDS: CardRegistry = {
     },
     BELL_TOWER: {
         name: "Zvonice",
-        description: <>Při vyhodnocování tvé následující zahrané karty se pro tebe všichni hráči nachází ve vzdálenosti 1.</>,
+        description: <>Při vyhodnocování tvé následující zahrané karty se pro tebe všichni hráči nacházejí ve vzdálenosti 1.</>,
         descriptionClass: "cube-description text-smaller line-smaller"
     },
     CRATE: {
@@ -393,23 +393,23 @@ export const CARDS: CardRegistry = {
     },
     CARD_SHARPER: {
         name: "Švindlíř",
-        description: <>Vyměň si modrou kartu kterou máš ve hře s kartou stejné barvy kterou má před sebou jiný hráč.</>
+        description: <>Vyměň si modrou kartu, kterou máš ve hře, za kartu stejné barvy, kterou má před sebou jiný hráč.</>
     },
     MIRAGE: {
         name: "Fatamorgána",
-        description: <>Počítá se jako <i>Vedle!</i> Hráč který vystřelil ihned ukončuje svůj tah.</>
+        description: <>Počítá se jako <i>Vedle!</i> Hráč, který vystřelil, ihned ukončuje svůj tah.</>
     },
     BLOOD_PACT: {
         name: "Krevní přísaha"
     },
     SACRIFICE: {
         name: "Oběť",
-        description: <>Může být hráno mimo tah. Zachraň jiného hráče od ztráty 1 života tím že ztratíš život sám. Potom si lízni 2 karty, pokud je to možné (3 pokud přežije).</>,
+        description: <>Může být hráno mimo tah. Zachraň jiného hráče od ztráty 1 života tím, že ztratíš život sám. Potom si lízni 2 karty, pokud je to možné (3, pokud přežije).</>,
         descriptionClass: "card-description text-smaller"
     },
     DISARM: {
         name: "Odzbrojit",
-        description: <>Počítá se jako <i>Vedle!</i><br/>Hráč který střílel musí odhodit kartu z ruky.</>
+        description: <>Počítá se jako <i>Vedle!</i><br/>Hráč, který střílel, musí odhodit kartu z ruky.</>
     },
     MOLOTOV: {
         name: "Molotov",
@@ -418,7 +418,7 @@ export const CARDS: CardRegistry = {
     BULLDOG: {
         name: "Bulldog",
         hideTitle: true,
-        description: <>Jendou za tah mužeš zahrát kartu <i>BANG!</i> jako <i>Kulomet</i> odhozením další karty spolu s ní.</>,
+        description: <>Jednou za tah můžeš zahrát kartu <i>BANG!</i> jako <i>Kulomet</i> odhozením další karty spolu s ní.</>,
         descriptionClass: "weapon-description"
     },
     LAST_WILL: {
@@ -431,7 +431,7 @@ export const CARDS: CardRegistry = {
     },
     TAXMAN: {
         name: "Výběrčí daní",
-        description: <>Zahraj na kteréhokoli hráče. Na začátku jeho tahu, si musí líznout, ♠ ♣: ve fázi 1 si líže o kartu míň.</>
+        description: <>Zahraj na kteréhokoli hráče. Na začátku jeho tahu si musí líznout; ♠ ♣: ve fázi 1 si líže o kartu méně.</>
     },
     BROTHEL: {
         name: "Nevěstinec",
@@ -441,29 +441,29 @@ export const CARDS: CardRegistry = {
     BRONCO: {
         name: "Bronco",
         hideTitle: true,
-        description: <>Ostatní tě vidí na vzdálenost +1. Nemůže být zahráno spolu s <i>Mustang</i>. Také může být odstraněno odhozením 2 karet.</>
+        description: <>Ostatní tě vidí na vzdálenost +1. Nemůže být zahráno spolu s <i>Mustangem</i>. Také může být odstraněno odhozením 2 karet.</>
     },
     PACK_MULE: {
-        name: "Nákladní Mula",
-        description: <>Můžeš mít v ruce o kartu víc než máš životů. Nemůže být zahráno spolu s <i>Mustang</i> nebo <i>Bronco</i>.</>
+        name: "Nákladní mula",
+        description: <>Můžeš mít v ruce o kartu více, než máš životů. Nemůže být zahráno spolu s <i>Mustangem</i> nebo <i>Broncem</i>.</>
     },
     WAR_PATH: {
         name: "Válečná stezka",
-        description: <>Všichni ostatní hráči odhodí <i>BANG!</i> nebo ztrácí 1 život.</>
+        description: <>Všichni ostatní hráči odhodí <i>BANG!</i>, nebo ztrácejí 1 život.</>
     },
     ARSON: {
         name: "Žhářství",
     },
     FLYING_BULLET: {
         name: "Letící kulka",
-        description: <>Počítá se jako <i>Vedle!</i><br/>Hráč tvého výběru na vzdálenost 1 od tebe (pokud takový je) je sílem karty <i>BANG!</i></>
+        description: <>Počítá se jako <i>Vedle!</i><br/>Hráč tvého výběru na vzdálenost 1 od tebe (pokud takový je) je cílem karty <i>BANG!</i></>
     },
     ON_THE_HOUSE: {
         name: "Na účet podniku"
     },
     GUITAR: {
         name: "Kytara",
-        description: <>Zahraj na kteréhokoli hráče. Dokud není odstraněna nesmí hrát kartu <i>BANG!</i> nebo karty které závisí na dosahu zbraně.</>
+        description: <>Zahraj na kteréhokoli hráče. Dokud není odstraněna, nesmí hrát kartu <i>BANG!</i> nebo karty, které závisí na dosahu zbraně.</>
     },
     SCRAPPER: {
         name: "Rvač"
@@ -484,7 +484,7 @@ export const CARDS: CardRegistry = {
     },
     UNDERTAKER: {
         name: "Hrobník",
-        description: <>Sleduj hráče.<br/>Když je vyřazen můžeš se podívat na jeho roli. Do konce hry nesmí být odhalena.</>,
+        description: <>Sleduj hráče.<br/>Když je vyřazen, můžeš se podívat na jeho roli. Do konce hry nesmí být odhalena.</>,
         descriptionClass: "card-description-higher"
     },
     COFFEE: {
@@ -500,11 +500,10 @@ export const CARDS: CardRegistry = {
     CHUCK_WAGON: {
         name: "Kuchyňský vůz",
         description: <>Pokud jsi ve svém tahu zahrál alespoň 3 karty, získej na konci tahu 1 život.</>,
-        
     },
     CHOLERA: {
         name: "Cholera",
-        description: <>Zahraj na kohokoli. Tento hráč nesmí používat svou schopnost. Na konci tahu „sejmi“: Pokud je to piková karta ♠, přidej na tuto kartu 1 📦.</>
+        description: <>Zahraj na kohokoli. Tento hráč nesmí používat svou schopnost. Na konci tahu „sejmi“: pokud je to piková karta ♠, přidej na tuto kartu 1 📦.</>
     },
     COMANCHE: {
         name: "Komanč",
@@ -517,7 +516,7 @@ export const CARDS: CardRegistry = {
     },
     COYOTES: {
         name: "Kojoti",
-        description: <>Odhoď kartu z ruky nebo ztrať 1 život. Jinak pošli kartu <i>Kojoti</i> po levici.</>,
+        description: <>Odhoď kartu z ruky, nebo ztrať 1 život. Jinak pošli kartu <i>Kojoti</i> hráči po levici.</>,
         descriptionClass: "draw-description text-smaller"
     },
     FEUD: {
@@ -539,7 +538,6 @@ export const CARDS: CardRegistry = {
     },
     GEYSER: {
         name: "Gejzír",
-        
     },
     HAWKEN: {
         name: "Hawken",
@@ -550,12 +548,10 @@ export const CARDS: CardRegistry = {
     HEAVY_GRUB: {
         name: "Vydatná chálka",
         description: <>Pokud je tato karta odhozena na konci tvého tahu, získej 3 životy.</>,
-        
     },
     JACKALOPE: {
         name: "Zajícovec",
         description: <>Pokud je tato karta z tvé ruky dobrána nebo odhozena jiným hráčem, můžeš si dobrat 2 karty.</>,
-        
     },
     MULE: {
         name: "Mula"
@@ -579,7 +575,7 @@ export const CARDS: CardRegistry = {
         descriptionClass: "card-description text-bigger"
     },
     FISHING_DIAMONDS: {
-        name: "Rybolov: Vyber káry",
+        name: "Rybolov: Vyber kára",
         hideTitle: true,
         description: <>♦️</>,
         descriptionClass: "card-description text-bigger"
@@ -598,12 +594,12 @@ export const CARDS: CardRegistry = {
     },
     PIONEERS: {
         name: "Průkopníci",
-        description: <>Zahraj na hráče po své levici a sleduj sám sebe.<br/>Na začátku svého tahu pošli kartu <i>Průkopníci</i> hráči po levici. Pokud je pošle sledovaný hráč, odhoď tuto kartu a on si dobere tolik karet, kolik je ostatních hráčů ve hře.</>,
+        description: <>Zahraj na hráče po své levici a sleduj sám sebe.<br/>Na začátku svého tahu pošli kartu <i>Průkopníci</i> hráči po levici. Pokud ji pošle sledovaný hráč, odhoď tuto kartu a on si dobere tolik karet, kolik je ostatních hráčů ve hře.</>,
         descriptionClass: "card-description-higher text-smallest"
     },
     POSSE: {
         name: "Komando",
-        description: <>Sleduj hráče.<br/>Na začátku tahu pošli <i>Komando</i> hráči nalevo. Pokud je pošle sledovaný hráč, odhoď tuto kartu a on ztrácí 1 život.</>,
+        description: <>Sleduj hráče.<br/>Na začátku tahu pošli <i>Komando</i> hráči nalevo. Pokud ho pošle sledovaný hráč, odhoď tuto kartu a on ztrácí 1 život.</>,
     },
     SCALP: {
         name: "Scalp!",
@@ -617,13 +613,13 @@ export const CARDS: CardRegistry = {
     },
     SLOCUM: {
         name: "Slocum",
-        description: <>Zahraješli kartu <i>BANG!</i>, dober si 1 kartu. Pokud jsi tento tah kartu <i>BANG!</i> nezahrál, odhoď Slocuma.</>,
+        description: <>Zahraješ-li kartu <i>BANG!</i>, dober si 1 kartu. Pokud jsi tento tah kartu <i>BANG!</i> nezahrál, odhoď Slocuma.</>,
         hideTitle: true,
         descriptionClass: "weapon-description"
     },
     TARANTULA_JUICE: {
         name: "Tarantulí džus",
-        description: <>„Sejmi!“:<br/>♥♦=získej 2 životy.<br/>♣=dober si 1 kartu.<br/>♠=ztrať 1 život.</>,
+        description: <>„Sejmi!“:<br/>♥♦ = získej 2 životy.<br/>♣ = dober si 1 kartu.<br/>♠ = ztrať 1 život.</>,
         hideTitle: true
     },
     CATTLE_DRIVE: {
@@ -632,7 +628,7 @@ export const CARDS: CardRegistry = {
     },
     TRAP: {
         name: "Past",
-        description: <>Zahraj na libovolného hráče. Tento hráč nesmí hrát modré karty.<br/>Jednou za tah můžeš „sejmout“:<br/>♥=pošli tuto kartu jinému hráči.<br/>♠=odhoď tuto kartu a ztrácíš 1 život.</>,
+        description: <>Zahraj na libovolného hráče. Tento hráč nesmí hrát modré karty.<br/>Jednou za tah můžeš „sejmout“:<br/>♥ = pošli tuto kartu jinému hráči.<br/>♠ = odhoď tuto kartu a ztrácíš 1 život.</>,
         descriptionClass: "card-description text-smallest"
     },
 
@@ -695,19 +691,19 @@ export const CARDS: CardRegistry = {
     PEDRO_RAMIREZ: {
         name: "Pedro Ramirez",
         hideTitle: true,
-        description: <>V 1. fázi svého tahu si můžeš první kartu vzít z vrškuz odhazovací hromádky.</>,
+        description: <>V 1. fázi svého tahu si můžeš první kartu vzít z vršku odhazovací hromádky.</>,
         descriptionClass: "character-description"
     },
     ROSE_DOOLAN: {
         name: "Rose Doolan",
         hideTitle: true,
-        description: <>Všichni ostatní hráči se pro tebe nachází ve vzdálenosti o 1 menší.</>,
+        description: <>Všichni ostatní hráči se pro tebe nacházejí ve vzdálenosti o 1 menší.</>,
         descriptionClass: "character-description"
     },
     SID_KETCHUM: {
         name: "Sid Ketchum",
         hideTitle: true,
-        description: <>Kdykoli můžeš odhosit 2 karty z ruky a vyléčit si tak 1 život.</>,
+        description: <>Kdykoli můžeš odhodit 2 karty z ruky a vyléčit si tak 1 život.</>,
         descriptionClass: "character-description"
     },
     SLAB_THE_KILLER: {
@@ -740,7 +736,7 @@ export const CARDS: CardRegistry = {
     CLAUS_THE_SAINT: {
         name: "Claus \"The Saint\"",
         hideTitle: true,
-        description: <>V 1. fázi svého tahu si dober o 1 kartu více než kolik je nevyřazených hráčů. Z těchto karet si 2 nech a zbylé rozdej po jedné ostatním hráčům.</>,
+        description: <>V 1. fázi svého tahu si dober o 1 kartu více, než kolik je nevyřazených hráčů. Z těchto karet si 2 nech a zbylé rozdej po jedné ostatním hráčům.</>,
         descriptionClass: "character-description"
     },
     JOHNNY_KISCH: {
@@ -764,7 +760,7 @@ export const CARDS: CardRegistry = {
     EMILIANO: {
         name: "Emiliano",
         hideTitle: true,
-        description: <>Kdykoli je zrušena tvá karta <i>BANG!</i> kartou <i>Vedle!</i>, vezmi si tuto kartu <i>Vedle!</i> do ruky. Kdykoli zrušíš kartu <i>BANG!</i>, kartou <i>Vedle!</i>, vezmi si zrušenou kartu <i>BANG!</i> do ruky.</>,
+        description: <>Kdykoli je zrušena tvá karta <i>BANG!</i> kartou <i>Vedle!</i>, vezmi si tuto kartu <i>Vedle!</i> do ruky. Kdykoli zrušíš kartu <i>BANG!</i> kartou <i>Vedle!</i>, vezmi si zrušenou kartu <i>BANG!</i> do ruky.</>,
         descriptionClass: "character-description"
     },
 
@@ -795,7 +791,7 @@ export const CARDS: CardRegistry = {
         descriptionClass: "character-description"
     },
     DOC_HOLYDAY: {
-        name: "Doc Holyday",
+        name: "Doc Holliday",
         hideTitle: true,
         description: <>Jednou během svého tahu můžeš odhodit 2 karty z ruky a aktivovat tím efekt <i>BANG!</i></>,
         descriptionClass: "character-description"
@@ -809,13 +805,13 @@ export const CARDS: CardRegistry = {
     GREG_DIGGER: {
         name: "Greg Digger",
         hideTitle: true,
-        description: <>Vždy když je jiná postava vyřazena ze hry, přidej si 2 životy.</>,
+        description: <>Vždy, když je jiná postava vyřazena ze hry, přidej si 2 životy.</>,
         descriptionClass: "character-description"
     },
     HERB_HUNTER: {
         name: "Herb Hunter",
         hideTitle: true,
-        description: <>Vždy když je jiná postava vyřazena ze hry, dober si 2 karty.</>,
+        description: <>Vždy, když je jiná postava vyřazena ze hry, dober si 2 karty.</>,
         descriptionClass: "character-description"
     },
     JOSE_DELGADO: {
@@ -845,7 +841,7 @@ export const CARDS: CardRegistry = {
     SEAN_MALLORY: {
         name: "Sean Mallory",
         hideTitle: true,
-        description: <>Ve 3. fázi svého tahu neodhazuješ karty, pokud jich máš v ruce více než aktuální počet životů ale nanejvýš 10.</>,
+        description: <>Ve 3. fázi svého tahu neodhazuješ karty, pokud jich máš v ruce více než aktuální počet životů, ale nanejvýš 10.</>,
         descriptionClass: "character-description"
     },
     TEQUILA_JOE: {
@@ -878,7 +874,7 @@ export const CARDS: CardRegistry = {
     COLORADO_BILL_2: {
         name: "Colorado Bill",
         hideTitle: true,
-        description: <>Pokaždé, když jiný hráč zahraje kartu <i>Vedle!</i> na kartu <i>BANG!</i> od <i>Colorado Bill</i>, "sejmi": na Piky karta <i>Vedle!</i> nemá žádný účinek a napadený hráč ztrácí 1 život.</>,
+        description: <>Pokaždé, když jiný hráč zahraje kartu <i>Vedle!</i> na kartu <i>BANG!</i> od <i>Colorada Billa</i>, „sejmi“: na piky karta <i>Vedle!</i> nemá žádný účinek a napadený hráč ztrácí 1 život.</>,
         descriptionClass: "character-description"
     },
     DER_SPOT_BURST_RINGER: {
@@ -896,7 +892,7 @@ export const CARDS: CardRegistry = {
     EVELYN_SHEBANG_2: {
         name: "Evelyn Shebang",
         hideTitle: true,
-        description: <>V 1. fázi svého tahu si smíš dobrat o 1 kartu méně. Pokud tak učiníš, můžeš použít BANG! navíc na hráče ve vzdálenosti 1.</>,
+        description: <>V 1. fázi svého tahu si smíš dobrat o 1 kartu méně. Pokud tak učiníš, můžeš použít <i>BANG!</i> navíc na hráče ve vzdálenosti 1.</>,
         descriptionClass: "character-description"
     },
     HENRY_BLOCK: {
@@ -914,7 +910,7 @@ export const CARDS: CardRegistry = {
     MICK_DEFENDER: {
         name: "Mick Defender",
         hideTitle: true,
-        description: <>Pokud jsi cílem hnědé karty (kromě BANG!), můžeš ji zahráním karty <i>Vedle!</i> zrušit.</>,
+        description: <>Pokud jsi cílem hnědé karty (kromě <i>BANG!</i>), můžeš ji zahráním karty <i>Vedle!</i> zrušit.</>,
         descriptionClass: "character-description"
     },
     MICK_DEFENDER_2: {
@@ -935,7 +931,7 @@ export const CARDS: CardRegistry = {
     BIG_SPENCER: {
         name: "Big Spencer",
         hideTitle: true,
-        description: <>Začínáš hru s 5 kartami. Nemůže hrát kartu <i>Vedle!</i></>,
+        description: <>Začínáš hru s 5 kartami. Nemůžeš hrát kartu <i>Vedle!</i></>,
         descriptionClass: "character-description"
     },
     FLINT_WESTWOOD: {
@@ -977,7 +973,7 @@ export const CARDS: CardRegistry = {
     YOUL_GRINNER: {
         name: "Youl Grinner",
         hideTitle: true,
-        description: <>Než si v 1. fázi svého tahu dobereš karty, musí ti všichni ostatní hráči, kteží mají v ruce více karet než ty, dát 1 kartu z ruky dle své volby.</>,
+        description: <>Než si v 1. fázi svého tahu dobereš karty, musí ti všichni ostatní hráči, kteří mají v ruce více karet než ty, dát 1 kartu z ruky dle své volby.</>,
         descriptionClass: "character-description"
     },
 
@@ -1006,7 +1002,7 @@ export const CARDS: CardRegistry = {
     JULIE_CUTTER: {
         name: "Julie Cutter",
         hideTitle: true,
-        description: <>Kdykoli ti jiný hráč způsobí ztrátu alespoň 1 života, sejmi:<br/>♥ ♦=stane se cílem efektu <i>BANG!</i></>,
+        description: <>Kdykoli ti jiný hráč způsobí ztrátu alespoň 1 života, sejmi:<br/>♥ ♦ = stane se cílem efektu <i>BANG!</i></>,
     },
     MEXICALI_KID: {
         name: "Mexicali Kid",
@@ -1029,7 +1025,7 @@ export const CARDS: CardRegistry = {
     DON_BELL: {
         name: "Don Bell",
         hideTitle: true,
-        description: <>Na konci svého tahu sejmi: Pokud to jsou srdce ♥ nebo káry ♦, můžeš odehrát ještě jeden tah.</>,
+        description: <>Na konci svého tahu sejmi: pokud to jsou srdce ♥ nebo kára ♦, můžeš odehrát ještě jeden tah.</>,
         descriptionClass: "character-description"
     },
     DUTCH_WILL: {
@@ -1047,13 +1043,13 @@ export const CARDS: CardRegistry = {
     JOSH_MCCLOUD: {
         name: "Josh McCloud",
         hideTitle: true,
-        description: <>Během svého tahu můžeš zapaltit 2 valouny zlata a dobrat si vrchní kartu z balíčku vybavení.</>,
+        description: <>Během svého tahu můžeš zaplatit 2 valouny zlata a dobrat si vrchní kartu z balíčku vybavení.</>,
         descriptionClass: "character-description"
     },
     MADAME_YTO: {
         name: "Madame Yto",
         hideTitle: true,
-        description: <>Vždy když někdo hraje <i>Pivo</i>, dober si 1 kartu z balíčku.</>,
+        description: <>Vždy, když někdo hraje <i>Pivo</i>, dober si 1 kartu z balíčku.</>,
         descriptionClass: "character-description"
     },
     PRETTY_LUZENA: {
@@ -1071,7 +1067,7 @@ export const CARDS: CardRegistry = {
     SIMEON_PICOS: {
         name: "Simeon Picos",
         hideTitle: true,
-        description: <>Vždy když ztratíš život, vezmi si 1 valoun zlata ze společné zásoby.</>,
+        description: <>Vždy, když ztratíš život, vezmi si 1 valoun zlata ze společné zásoby.</>,
         descriptionClass: "character-description"
     },
 
@@ -1083,8 +1079,8 @@ export const CARDS: CardRegistry = {
         titleClass: "card-title card-title-lower",
     },
     GHOST_TOWN: {
-        name: "Město Duchů",
-        description: <>Vyřazené postavy se na jeden tah vrací do hry. V 1. fázi svého tahu si dobírají 3 karty. Během svého tahu nemohou zemřít a na jeho konci jsou opět vyřazeny.</>,
+        name: "Město duchů",
+        description: <>Vyřazené postavy se na jeden tah vracejí do hry. V 1. fázi svého tahu si dobírají 3 karty. Během svého tahu nemohou zemřít a na jeho konci jsou opět vyřazeny.</>,
         titleClass: "card-title card-title-lower",
         descriptionClass: "card-description text-smaller",
     },
@@ -1100,7 +1096,7 @@ export const CARDS: CardRegistry = {
     },
     THE_DOCTOR: {
         name: "Doktor",
-        description: <>Když přijde <i>Doktor</i> do hry, hráči kteří mají aktuálně nejméně životů, si 1 život přidají.</>,
+        description: <>Když přijde <i>Doktor</i> do hry, hráči, kteří mají aktuálně nejméně životů, si 1 život přidají.</>,
         titleClass: "card-title card-title-lower",
     },
     THE_REVEREND: {
@@ -1120,7 +1116,7 @@ export const CARDS: CardRegistry = {
     },
     HANGOVER: {
         name: "Kocovina",
-        description: <>Všechny postavy ztrácí na celé kolo své zvláštní schopnosti.</>,
+        description: <>Všechny postavy ztrácejí na celé kolo své zvláštní schopnosti.</>,
         titleClass: "card-title card-title-lower",
     },
     SERMON: {
@@ -1150,7 +1146,7 @@ export const CARDS: CardRegistry = {
         descriptionClass: "card-description text-bigger"
     },
     HANDCUFFS_DIAMONDS: {
-        name: "Želízka: Určuji káry",
+        name: "Želízka: Určuji kára",
         hideTitle: true,
         description: <>♦️</>,
         descriptionClass: "card-description text-bigger"
@@ -1188,7 +1184,7 @@ export const CARDS: CardRegistry = {
     },
     SNIPER: {
         name: "Odstřelovač",
-        description: <>Během svého tahu můžeš odhodit 2 karty <i>BANG!</i> a získat tak efekt <i>BANG!</i> Na tento efekt se vztahuje běžný dostřel a lze ho zrušit pouze 2 efekty Vedle!</>,
+        description: <>Během svého tahu můžeš odhodit 2 karty <i>BANG!</i> a získat tak efekt <i>BANG!</i>. Na tento efekt se vztahuje běžný dostřel a lze ho zrušit pouze 2 efekty <i>Vedle!</i>.</>,
         titleClass: "card-title card-title-lower",
         descriptionClass: "card-description text-smaller line-smaller",
     },
@@ -1215,23 +1211,23 @@ export const CARDS: CardRegistry = {
     },
     LAW_OF_THE_WEST: {
         name: "Právo západu",
-        description: <>V 1. fázi svého tahu ukaž ostatním hráčům druhou kartu kterou sis dobral. Pokud je to možné, musíš ji během 2. fáze svého tahu zahrát.</>,
+        description: <>V 1. fázi svého tahu ukaž ostatním hráčům druhou kartu, kterou sis dobral. Pokud je to možné, musíš ji během 2. fáze svého tahu zahrát.</>,
         titleClass: "card-title card-title-lower",
     },
     HARD_LIQUOR: {
         name: "Pálenka",
-        description: <>Můžeš přeskočut 1. fázi svého tahu a přidat si 1 život.</>,
+        description: <>Můžeš přeskočit 1. fázi svého tahu a přidat si 1 život.</>,
         titleClass: "card-title card-title-lower",
     },
     ABANDONED_MINE: {
-        name: "Opustený důl",
-        description: <>V 1. fázi svého taho si dobíráš karty z odhazovací hromádky, je-li to možné. Jestliže si takto dobereš alespoň 1 kartu, pokládáš karty odhozené ve svém tahu lícem dolů na dobírací balíček.</>,
+        name: "Opuštěný důl",
+        description: <>V 1. fázi svého tahu si dobíráš karty z odhazovací hromádky, je-li to možné. Jestliže si takto dobereš alespoň 1 kartu, pokládáš karty odhozené ve svém tahu lícem dolů na dobírací balíček.</>,
         titleClass: "card-title card-title-lower",
         descriptionClass: "card-description text-smallest line-smaller"
     },
     PEYOTE: {
         name: "Peyote",
-        description: <>V 1. fázi svého tahu si místo běžného dobírání tipni, zda je vrchní karta z balíčku červená nebo černá. Poté tuto kartu otoč. Jestliže ses trefil, vezmi si ji do ruky a hádej znovu. V opačném případě kartu odhoď a přejdi ke 2. fázi svého tahu.</>,
+        description: <>V 1. fázi svého tahu si místo běžného dobírání tipni, zda je vrchní karta z balíčku červená, nebo černá. Poté tuto kartu otoč. Jestliže ses trefil, vezmi si ji do ruky a hádej znovu. V opačném případě kartu odhoď a přejdi ke 2. fázi svého tahu.</>,
         titleClass: "card-title card-title-lower",
         descriptionClass: "card-description text-smallest line-smaller"
     },
@@ -1254,27 +1250,27 @@ export const CARDS: CardRegistry = {
     },
     RICOCHET: {
         name: "Odražená střela",
-        description: <>Ve svém tahu můžeš použít kartu <i>BANG!</i> na libovolnou kartu ve hře. Pokud není tento <i>BANG!</i> zrušen efektem Vedle! cílová karta se odhodí.</>,
+        description: <>Ve svém tahu můžeš použít kartu <i>BANG!</i> na libovolnou kartu ve hře. Pokud není tento <i>BANG!</i> zrušen efektem <i>Vedle!</i>, cílová karta se odhodí.</>,
         titleClass: "card-title card-title-lower",
         descriptionClass: "card-description text-smaller"
     },
     RUSSIAN_ROULETTE: {
         name: "Ruská ruleta",
-        description: <>Když přijde <i>Ruská ruleta</i> do hry, musí každý hráč postupně použít efekt Vedle! (začíná Šerif a dále se postupuje po směru hodinových ručiček). První hráč, který tak neučiní, ztrácí 2 životy a ruská ruleta tím končí.</>,
+        description: <>Když přijde <i>Ruská ruleta</i> do hry, musí každý hráč postupně použít efekt <i>Vedle!</i> (začíná Šerif a dále se postupuje po směru hodinových ručiček). První hráč, který tak neučiní, ztrácí 2 životy a ruská ruleta tím končí.</>,
         titleClass: "card-title card-title-lower",
         descriptionClass: "card-description text-smallest line-smaller"
     },
     VENDETTA: {
         name: "Vendeta",
-        description: <>Na konci svého tahu sejmi. Pokud je sejmutá karta srdcová, odehraj ihned ještě jeden tah (na jeho konci už si nesnímáš).</>,
+        description: <>Na konci svého tahu sejmi. Pokud je sejmutá karta srdcová, odehraj ihned ještě jeden tah (na jeho konci už nesnímáš).</>,
         titleClass: "card-title card-title-lower",
     },
     A_FISTFUL_OF_CARDS: {
         name: "Fistful",
-        description: <>Na začátku svého tahu se stáváš cílem tolika efektů BANG!, kolik máš v ruce karet.</>,
+        description: <>Na začátku svého tahu se stáváš cílem tolika efektů <i>BANG!</i>, kolik máš v ruce karet.</>,
         titleClass: "card-title card-title-lower",
     },
-    
+
     // Wild West Show cards
 
     GAG: {
@@ -1299,7 +1295,7 @@ export const CARDS: CardRegistry = {
     },
     HELENA_ZONTERO: {
         name: "Helena Zontero",
-        description: <>Když přijde Helena do hry, sejměte: Jsou-li to srdce ♥ nebo káry ♦, zamíchejte všechny aktivní role s vyjímkou Šerifa a znovu je náhodně a tajně rozdejte. Každý hráč se podívá na svou novou roli.</>,
+        description: <>Když přijde Helena do hry, sejměte: jsou-li to srdce ♥ nebo kára ♦, zamíchejte všechny aktivní role s výjimkou Šerifa a znovu je náhodně a tajně rozdejte. Každý hráč se podívá na svou novou roli.</>,
         titleClass: "card-title card-title-higher",
         descriptionClass: "card-description text-smaller line-smaller"
     },
@@ -1314,7 +1310,7 @@ export const CARDS: CardRegistry = {
         titleClass: "card-title card-title-higher",
     },
     SHOWDOWN: {
-        name: "Zůčtování",
+        name: "Zúčtování",
         description: <>Každá karta musí být hrána, jako by to byla karta <i>BANG!</i> Každá karta <i>BANG!</i> musí být hrána, jako by to byla karta <i>Vedle!</i></>,
         titleClass: "card-title card-title-higher",
     },
@@ -1353,7 +1349,7 @@ export const CARDS: CardRegistry = {
     },
     CALUMET: {
         name: "Kalumet",
-        description: <>Kárové karty ♦, které zahrají protihráči na tebe nemají žádný efekt.</>,
+        description: <>Kárové karty ♦, které zahrají protihráči, na tebe nemají žádný efekt.</>,
     },
     GUN_BELT: {
         name: "Nábojový pás",
@@ -1383,7 +1379,7 @@ export const CARDS: CardRegistry = {
     },
     HORSESHOE: {
         name: "Podkova",
-        description: <>Vždy když máš sejmout, otoč o 1 kartu navíc a vyber si, kterou použiješ.</>,
+        description: <>Vždy, když máš sejmout, otoč o 1 kartu navíc a vyber si, kterou použiješ.</>,
     },
     PICKAXE: {
         name: "Krumpáč",
@@ -1395,7 +1391,7 @@ export const CARDS: CardRegistry = {
     },
     RHUM: {
         name: "Rum",
-        description: <>Sejmi vrchní 4 karty z balíčku a doplň si 1 život za každou karetní barvu (srdce, káry, piky a kříže).</>,
+        description: <>Sejmi vrchní 4 karty z balíčku a doplň si 1 život za každou karetní barvu (srdce, kára, piky a kříže).</>,
     },
     GOLD_PAN: {
         name: "Rýžovací mísa",
@@ -1434,7 +1430,7 @@ export const CARDS: CardRegistry = {
     },
     FULL_STEAM: {
         name: "Plnou parou vpřed",
-        description: <>Posuň vlak na konečnou. Rozhodni se, zda efekt lokomotivy vůbec neproběhne nebo naopak proběhne dvakrát.</>,
+        description: <>Posuň vlak na konečnou. Rozhodni se, zda efekt lokomotivy vůbec neproběhne, nebo naopak proběhne dvakrát.</>,
     },
     FULL_STEAM_NO_EFFECT: {
         name: "Plnou parou vpřed: Zrušit efekt lokomotivy",
@@ -1446,7 +1442,7 @@ export const CARDS: CardRegistry = {
     },
     KNIFE_REVOLVER: {
         name: "Revolver s nožem",
-        description: <>Počítá se do limitu 1 karty <i>BANG!</i> za tah. Sejmi: J, Q, K nebo A, vezmi si <i>Revolver s nožem</i> zpět do ruky.</>,
+        description: <>Počítá se do limitu 1 karty <i>BANG!</i> za tah. Sejmi: J, Q, K nebo A = vezmi si <i>Revolver s nožem</i> zpět do ruky.</>,
     },
     MAP: {
         name: "Mapa",
@@ -1462,7 +1458,7 @@ export const CARDS: CardRegistry = {
     },
     NEXT_STOP: {
         name: "Příští stanice",
-        description: <>Posuňte vlak o 1 stanici vpřed.</>,
+        description: <>Posuň vlak o 1 stanici vpřed.</>,
         descriptionClass: "card-description-lower"
     },
     REFUND: {
@@ -1475,11 +1471,11 @@ export const CARDS: CardRegistry = {
     },
     SWITCH: {
         name: "Výhybka",
-        description: <>Vyměň 1 svou kartu ve hře za jinou kartou ve hře.</>,
+        description: <>Vyměň 1 svou kartu ve hře za jinou kartu ve hře.</>,
     },
     TRAIN_ROBBERY: {
         name: "Vlaková loupež",
-        description: <>Počítá se do limitu 1 karty <i>BANG!</i> za tah. Hráč, který je cílem této karty, se musí za každou svou kartu ve hře rozhodnout: buď ji odhodí, nebo se stane cílem efektu BANG!</>,
+        description: <>Počítá se do limitu 1 karty <i>BANG!</i> za tah. Hráč, který je cílem této karty, se musí za každou svou kartu ve hře rozhodnout: buď ji odhodí, nebo se stane cílem efektu <i>BANG!</i></>,
         descriptionClass: "card-description text-smaller line-smaller"
     },
     TRAIN_ROBBERY_DISCARD: {
@@ -1551,7 +1547,7 @@ export const CARDS: CardRegistry = {
     ANNIE_OAKEY: {
         name: "Annie Oakey",
         hideTitle: true,
-        description: <>Můžeš se pokusit uhodnout barvu nebo symbol každé tažené karty v 1. fázi: za každou uhodnutou barvu si táhne 1 kartu navíc, za symbol 2 karty.</>,
+        description: <>Můžeš se pokusit uhodnout barvu nebo symbol každé tažené karty v 1. fázi: za každou uhodnutou barvu si táhneš 1 kartu navíc, za symbol 2 karty.</>,
         descriptionClass: "character-description"
     },
     ANNIE_OAKEY_RED: {
@@ -1567,7 +1563,7 @@ export const CARDS: CardRegistry = {
         descriptionClass: "character-description text-bigger"
     },
     ANNIE_OAKEY_DIAMONDS: {
-        name: "Annie Oakey: Hádám káry",
+        name: "Annie Oakey: Hádám kára",
         hideTitle: true,
         description: <>♦️</>,
         descriptionClass: "character-description text-bigger"
@@ -1593,7 +1589,7 @@ export const CARDS: CardRegistry = {
     PAT_BARRETT: {
         name: "Pat Barrett",
         hideTitle: true,
-        description: <>Za každý chybějící život se vzdálenost, o kterou ho ostatní vidí, zvětší o 1.</>,
+        description: <>Za každý chybějící život se vzdálenost, na kterou ho ostatní vidí, zvětší o 1.</>,
         descriptionClass: "character-description"
     },
     BIG_SPENCER_2: {
@@ -1605,7 +1601,7 @@ export const CARDS: CardRegistry = {
     BUFFALO_BELL: {
         name: "Buffalo Bell",
         hideTitle: true,
-        description: <>Kdykoli bys byl zasažen, můžeš odhodit kartu z ruky, aby ses zásahu vyhnul. Zahraná karta + odhozená karta: pokud ≥ 13 = <i>Vedle!</i>, ≥ 17 = <i>Úhyb</i>; ≥ 20 = <i>Opětovná palba</i>.</>,
+        description: <>Kdykoli bys byl zasažen, můžeš odhodit kartu z ruky, aby ses zásahu vyhnul. Zahraná karta + odhozená karta: pokud ≥ 13 = <i>Vedle!</i>, ≥ 17 = <i>Úhyb</i>, ≥ 20 = <i>Opětovná palba</i>.</>,
         descriptionClass: "character-description"
     },
     CLASH_THE_STAMPEDE: {
@@ -1617,13 +1613,13 @@ export const CARDS: CardRegistry = {
     CRAZY_HOG: {
         name: "Crazy Hog",
         hideTitle: true,
-        description: <>Jednou za tah, může odhodit z ruky kartu modoru kartu z ruky a dobrat si 2 karty.</>,
+        description: <>Jednou za tah můžeš odhodit z ruky modrou kartu a dobrat si 2 karty.</>,
         descriptionClass: "character-description"
     },
     EVA_PLACE: {
         name: "Eva Place",
         hideTitle: true,
-        description: <>Jednou za tah můžeš odhodit kartu z ruky a dobrat si další z balíčku. Pokud je karta kárová ♦, může si dobrat znovu.</>,
+        description: <>Jednou za tah můžeš odhodit kartu z ruky a dobrat si další z balíčku. Pokud je karta kárová ♦, můžeš si dobrat znovu.</>,
         descriptionClass: "character-description"
     },
     JOSEY_BASSETT: {
@@ -1665,7 +1661,7 @@ export const CARDS: CardRegistry = {
     WYATT_EARL: {
         name: "Wyatt Earl",
         hideTitle: true,
-        description: <>Karty, které s efektem na více hráčů, na tebe nemají nefungují.</>,
+        description: <>Karty s efektem na více hráčů na tebe nefungují.</>,
         descriptionClass: "character-description"
     },
 
@@ -1673,7 +1669,7 @@ export const CARDS: CardRegistry = {
 
     ALEXANDER_NOON: {
         name: "Alexander Noon",
-        description: <>Předtím než „sejmeš“, si můžeš dobrat 1 kartu a poté z ruky odhodit kartu, která poslouží jako výsledek tohoto „sejmutí“.</>,
+        description: <>Předtím, než „sejmeš“, si můžeš dobrat 1 kartu a poté z ruky odhodit kartu, která poslouží jako výsledek tohoto „sejmutí“.</>,
         hideTitle: true,
         descriptionClass: "character-description"
     },
@@ -1721,7 +1717,7 @@ export const CARDS: CardRegistry = {
     },
     SHANGO_BROTHERS: {
         name: "Shango Brothers",
-        description: <>Během svého tahu si za každou třetí zahranou kartu dober 1 kartu z balíčku (až 3x za tah).</>,
+        description: <>Během svého tahu si za každou třetí zahranou kartu dober 1 kartu z balíčku (až 3× za tah).</>,
         hideTitle: true,
         descriptionClass: "character-description"
     },
@@ -1732,127 +1728,11 @@ export const CARDS: CardRegistry = {
         descriptionClass: "character-description"
     },
 
-
-    //Vlcata characters
-HOROUS: {
-    name: 'Horouš',
-    description: <>Na konci svého tahu si může "líznout!". Je-li karta černá (piky/kříže), je po celé další kolo považován za vyřazeného hráče. Schopnost nemění podmínky vítězství.</>
-},
-MIKI: {
-    name: 'Miki',
-    description: <>V 1. fázi si líže 4 karty: 2 si nechá a zbylé 2 odhodí.</>
-},
-MARTIN: {
-    name: 'Martin',
-    description: <>Pokud během svého tahu nezahraje žádný efekt "Bang!", na konci svého tahu si líže 1 kartu navíc z balíčku.</>
-},
-TUCTUC: {
-    name: 'Tučtuč',
-    description: <>Kdykoli získá život (vyléčí se), líže si 2 karty z balíčku. Tato schopnost platí i mimo jeho tah.</>
-},
-ELIS: {
-    name: 'Eliš',
-    description: <>Může hrát nepikové karty (♠) z ruky jako kartu "Vedle!".</>
-},
-VUDCE: {
-    name: 'Vůdce',
-    description: <>Jednou za svůj tah může vybrat hráče a tipnout kartu. Pokud ji daný hráč má na ruce, musí ji okamžitě odhodit.</>
-},
-JEDNORUCKA_RIZEK: {
-    name: 'Jednoručka Řízek',
-    description: <>Přežije první smrt: Pokud má být vyřazen, vrátí se ve svém dalším tahu se 3 životy a 3 kartami. Po zbytek hry smí používat pouze pravou ruku.</>
-},
-PETUNA: {
-    name: 'Peťuna',
-    description: <>Na konci svého tahu si může "líznout!": Je-li to pika (♠), ztrácí 1 život. Je-li to červená karta, hraje okamžitě další tah. Max. 1x za kolo.</>
-},
-SMIG: {
-    name: 'Smig',
-    description: <>Jednou za svůj tah může odhodit kartu "Bang!" a zacílit vyloženou kartu na stole. Pokud majitel nezahraje "Vedle!", musí kartu odhodit.</>
-},
-CYRIL: {
-    name: 'Cyril',
-    description: <>Kdykoli na Cyrila jakýkoliv hráč zahraje kartu "Bang!", Cyril si líže kartu ještě před vyhodnocením efektu Bangu.</>
-},
-VENA: {
-    name: 'Véna',
-    description: <>Kdykoli má ztratit život, může si "líznout!". Je-li to srdce (♥) nebo dvojka (2), život neztrácí.</>
-},
-BEJCEK: {
-    name: 'Bejček',
-    description: <>Až 3x za svůj tah může odhodit kartu z ruky a líznout si novou. Kdykoli jakýkoliv hráč zahraje kartu "Odměna", Bejček si líže 1 kartu.</>
-},
-VERCA: {
-    name: 'Verča',
-    description: <>Může odhodit zelenou kartu a líznout si 2 karty. Nemusí nabíjet zelené karty (může je hrát okamžitě v tahu, kdy je vyložila).</>
-},
-HELENA: {
-    name: 'Helena',
-    description: <>Jednou za svůj tah může vybrat hráče a tipnout kartu. Pokud ji daný hráč má, musí ji okamžitě zahrát (pokud je to legální tah).</>
-},
-ANEZKA: {
-    name: 'Anežka',
-    description: <>Může odhodit 2 karty (z ruky nebo ze stolu) a vyléčit 1 život libovolnému hráči. Jiného hráče smí takto vyléčit max. jednou za kolo.</>
-},
-TERKA_P: {
-    name: 'Terka P',
-    description: <>Pokud její první "Bang!" v tahu zasáhne cíl, může se rozhodnout místo zranění vyléčit 1 život. Odhozením 3 karet z ruky může vyléčit 1 život i mimo svůj tah.</>
-},
-JULKA: {
-    name: 'Julka',
-    description: <>Začíná s 5 kartami. Pokud má na konci svého tahu více než 3 životy, automaticky ztrácí 1 život.</>
-},
-SIMI: {
-    name: 'Šimi',
-    description: <>Dynamit mu nezpůsobuje zranění; pokud dynamit vyřadí hráče, Šimi získá jeho karty. Odhozením 2 karet si může vzít Dynamit z odhazovacího balíčku.</>
-},
-LIBOR: {
-    name: 'Libor',
-    description: <>Jeho první "Bang!" v tahu dává zranění za 2. Po zásahu musí Libor zahrát alkohol (Pivo, Whisky apod.), jinak sám ztratí 1 život.</>
-},
-EL_BAGITO: {
-    name: 'El Bagíto',
-    description: <>Kdykoli jiný hráč zahraje Dostavník, Wells Fargo nebo Pony Express, El Bagíto si líže stejný počet karet.</>
-},
-KRECEK: {
-    name: 'Křeček',
-    description: <>Kdykoli vyloží zbraň, líže si kartu. Žádný jiný hráč nesmí mít ve hře zbraň s větším dostřelem, než má aktuálně vyloženou Křeček.</>
-},
-EDIE: {
-    name: 'Edie',
-    description: <>Kdykoli mu někdo vezme nebo odhodí kartu z ruky či stolu, Edie si může "líznout!". Není-li to pika (♠), útočník musí odhodit náhodnou kartu z ruky.</>
-},
-HARRY: {
-    name: 'Harry',
-    description: <>Až 2x za svůj tah může vyměnit kartu ze své ruky za náhodnou kartu z ruky jiného hráče.</>
-},
-PATKA: {
-    name: 'Patka',
-    description: <>Jednou za tah může odhodit kartu s plošným efektem (Hnát stádo, Salon...) a líznout si 2 karty. Jednou za tah může odhodit libovolný počet karet a líznout o 1 méně.</>
-},
-KOTEL: {
-    name: 'Kotel',
-    description: <>Získává +1 k pozitivním modrým kartám: Mustang -2, Barel líže 2 karty, zbraně mají +1 dostřel a umožňují 1 Bang! navíc za tah.</>
-},
-TERMIT: {
-    name: 'Termit',
-    description: <>Při Koloniálu se otáčí o kartu navíc a bere si 2. Pokud je poslední nebo předposlední na tahu, začíná s +1 kartou. Má-li méně než 3 životy, limit karet v ruce je +1.</>
-},
-SITEJ: {
-    name: 'Šitej',
-    description: <>Na konci svého tahu (po odhození karet) musí odhodit všechny zbývající karty z ruky a líznout si stejný počet + 1.</>
-},
-BUDHA: {
-    name: 'Budha',
-    description: <>Když zahraje alkohol (Pivo apod.), otočí 3 karty z balíčku a pokud je to možné, musí je v libovolném pořadí zahrát/vyložit; zbytek se odhodí.</>
-},
-
-
     // The Great Train Robbery train cards
 
     BAGGAGE_CAR: {
         name: "Zavazadlový vůz",
-        description: <>Odhoď tuto kartu:<br/>Toto se považuje za použití karty <i>Vedle!</i>, <i>Panika!</i>, <i>Cat Balou</i> nebo  <i>BANG!</i> (nepočítá se do limitu 1 karty <i>BANF!</i> za tah).</>,
+        description: <>Odhoď tuto kartu:<br/>Toto se považuje za použití karty <i>Vedle!</i>, <i>Panika!</i>, <i>Cat Balou</i> nebo <i>BANG!</i> (nepočítá se do limitu 1 karty <i>BANG!</i> za tah).</>,
         titleClass: "train-title",
         descriptionClass: "train-description"
     },
@@ -1922,7 +1802,7 @@ BUDHA: {
     },
     LUMBER_FLATCAR: {
         name: "Plošinový vůz",
-        description: <>Tuto kartu lze zahrát na kohokoli.<br/>Všichni hráči se pro tebe nachází ve vzdálenosti o 1 větší.</>,
+        description: <>Tuto kartu lze zahrát na kohokoli.<br/>Všichni hráči se pro tebe nacházejí ve vzdálenosti o 1 větší.</>,
         titleClass: "train-title",
         descriptionClass: "train-description"
     },
@@ -1934,7 +1814,7 @@ BUDHA: {
     },
     OBSERVATION_CAR: {
         name: "Vyhlídkový vůz",
-        description: <>Všichni ostatní hráči se pro tebe nachází ve vzdálenosti o 1 menší. Pro všechny ostatní hráče se nacházíš ve vzdálenosti o 1 větší.</>,
+        description: <>Všichni ostatní hráči se pro tebe nacházejí ve vzdálenosti o 1 menší. Pro všechny ostatní hráče se nacházíš ve vzdálenosti o 1 větší.</>,
         titleClass: "train-title",
         descriptionClass: "train-description"
     },
@@ -1968,13 +1848,13 @@ BUDHA: {
     IRONHORSE: {
         name: "Ironhorse",
         hideTitle: true,
-        description: <>Na konečné se každý hráč stává sílem efektu <i>BANG!</i></>,
+        description: <>Na konečné se každý hráč stává cílem efektu <i>BANG!</i></>,
         descriptionClass: "locomotive-description"
     },
     LELAND: {
         name: "Leland",
         hideTitle: true,
-        description: <>Na konečné vyhodnoťte efekt Hokynářství.</>,
+        description: <>Na konečné vyhodnoť efekt <i>Hokynářství</i>.</>,
         descriptionClass: "locomotive-description"
     },
 
@@ -2044,7 +1924,7 @@ BUDHA: {
     LEGEND_BLACK_JACK: {
         name: "Black Jack",
         hideTitle: true,
-        description: <>V 1. fázi svého tahu můžete ukazovat dobírané karty, dokud součet jejich hodnot nepřesáhne 21. Poté si všechny karty vezmi do ruky.</>,
+        description: <>V 1. fázi svého tahu můžeš ukazovat dobírané karty, dokud součet jejich hodnot nepřesáhne 21. Poté si všechny karty vezmi do ruky.</>,
         descriptionClass: "legends-description",
     },
     LEGEND_CALAMITY_JANET: {
@@ -2068,7 +1948,7 @@ BUDHA: {
     LEGEND_JOURDONNAIS: {
         name: "Jourdonnais",
         hideTitle: true,
-        description: <>Pokud jsi cílem hnědé karty, můžeš sejmout<br/>J, Q, K, A = ignoruj tuto kartu.</>,
+        description: <>Pokud jsi cílem hnědé karty, můžeš sejmout:<br/>J, Q, K, A = ignoruj tuto kartu.</>,
         descriptionClass: "legends-description",
     },
     LEGEND_KIT_CARLSON: {
@@ -2086,7 +1966,7 @@ BUDHA: {
     LEGEND_PAUL_REGRET: {
         name: "Paul Regret",
         hideTitle: true,
-        description: <>Pro všechny ostatní hráče se nachgázíš ve vzdálenosti o 1 větší. Pokud na tebe někdo zahraje <i>BANG!</i>, musí zároveň odhodit 1 další kartu z ruky.</>,
+        description: <>Pro všechny ostatní hráče se nacházíš ve vzdálenosti o 1 větší. Pokud na tebe někdo zahraje <i>BANG!</i>, musí zároveň odhodit 1 další kartu z ruky.</>,
         descriptionClass: "legends-description",
     },
     LEGEND_PEDRO_RAMIREZ: {
@@ -2098,13 +1978,13 @@ BUDHA: {
     LEGEND_ROSE_DOOLAN: {
         name: "Rose Doolan",
         hideTitle: true,
-        description: <>Pokud chceš, všichni hráči se pro tebe nachází ve vzdálenosti 1. Jednou během svého tahu můžeš odhodit svou modrou kartu z ruky nebo ze hry a získat tak efekt Panika!</>,
+        description: <>Pokud chceš, všichni hráči se pro tebe nacházejí ve vzdálenosti 1. Jednou během svého tahu můžeš odhodit svou modrou kartu z ruky nebo ze hry a získat tak efekt <i>Panika!</i></>,
         descriptionClass: "legends-description text-smallest line-smaller",
     },
     LEGEND_SID_KETCHUM: {
         name: "Sid Ketchum",
         hideTitle: true,
-        description: <>Kdykoli můžeš odhodit 2 karty a vyléčit si tak 1 život. Pokud ve svém tahu získáš alespoň 1 život, můžeš použít 1 efekt BANG! bez zahrání karty.</>,
+        description: <>Kdykoli můžeš odhodit 2 karty a vyléčit si tak 1 život. Pokud ve svém tahu získáš alespoň 1 život, můžeš použít 1 efekt <i>BANG!</i> bez zahrání karty.</>,
         descriptionClass: "legends-description text-smaller line-smaller",
     },
     LEGEND_SLAB_THE_KILLER: {
@@ -2128,10 +2008,10 @@ BUDHA: {
     LEGEND_WILLY_THE_KID: {
         name: "Willy the Kid",
         hideTitle: true,
-        description: <>Ve svém tahu můžeš zahrát libovolný počet karet <i>BANG!</i> Místo přivlastnění si činu můžeš použít 1 efekt BANG! bez zahrání karty.</>,
+        description: <>Ve svém tahu můžeš zahrát libovolný počet karet <i>BANG!</i> Místo přivlastnění si činu můžeš použít 1 efekt <i>BANG!</i> bez zahrání karty.</>,
         descriptionClass: "legends-description",
     },
-    
+
     // Legends feats cards
 
     FIFTY_GUNS: {
@@ -2142,7 +2022,7 @@ BUDHA: {
     },
     WOUNDED_PRIDE: {
         name: "Zraněná pýcha",
-        description: <>Jiný hráč musí zrušit tvou kartu <i>BANG!</i>.</>,
+        description: <>Jiný hráč musí zrušit tvou kartu <i>BANG!</i></>,
         titleClass: "feats-title",
         descriptionClass: "feats-description"
     },
@@ -2202,7 +2082,7 @@ BUDHA: {
     },
     BORDERLANDS: {
         name: "Pohraničí",
-        description: <>Musíš odhodit všechny své karty z ruky (tento požadavek lze splnit i když nemáš v ruce žádné karty).</>,
+        description: <>Musíš odhodit všechny své karty z ruky (tento požadavek lze splnit, i když nemáš v ruce žádné karty).</>,
         titleClass: "feats-title",
         descriptionClass: "feats-description"
     },
@@ -2214,7 +2094,7 @@ BUDHA: {
     },
     A_THOUSAND_WAYS_TO_DIE: {
         name: "Tisíc způsobů, jak zemřít",
-        description: <>Musíš ze své ruky ukázat kartu <i>Vedle!</i> a jednu další kartu stejné barvy (piky, srdce, káry, kříže).</>,
+        description: <>Musíš ze své ruky ukázat kartu <i>Vedle!</i> a jednu další kartu stejné barvy (piky, srdce, kára, kříže).</>,
         titleClass: "feats-title",
         descriptionClass: "feats-description"
     },
@@ -2277,7 +2157,7 @@ BUDHA: {
     },
     ROLE_OUTLAW: {
         name: "Bandita",
-        description: <>Zabij šerifa!</>,
+        description: <>Zabij Šerifa!</>,
     },
     ROLE_RENEGADE: {
         name: "Odpadlík",
@@ -2293,7 +2173,7 @@ BUDHA: {
     },
     ROLE_RENEGADE_3P: {
         name: "Odpadlík",
-        description: <>Zabijte Banditu!</>,
+        description: <>Zabij Banditu!</>,
     },
     ROLE_SHADOW_DEPUTY: {
         name: "Stínový pomocník šerifa",
@@ -2303,5 +2183,5 @@ BUDHA: {
         name: "Stínový bandita",
         description: <>Zabij Šerifa!</>,
     },
-    
+
 };
