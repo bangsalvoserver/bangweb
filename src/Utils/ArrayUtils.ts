@@ -65,14 +65,10 @@ export function asArray<T>(value: T | T[] | undefined): T[] {
     return [value];
 }
 
-type ContainerTypes<T> = {
-    array: T[];
-    set: Set<T>;
-}
+export type ParseState = 'raw' | 'parsed';
 
-export type ContainerKey = keyof ContainerTypes<unknown>;
-export type Container<K extends ContainerKey, T> = ContainerTypes<T>[K];
+export type Container<K extends ParseState, T> = { raw: T[], parsed: Set<T> }[K];
 
-export function parseContainer<T>(value: Container<'array', T>): Container<'set', T> {
+export function parseContainer<T>(value: T[]): Set<T> {
     return new Set<T>(value);
 }

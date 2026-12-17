@@ -1,13 +1,14 @@
-import { RefObject, createContext, useState } from "react";
+import { createContext, RefObject, useState } from "react";
 import { createPortal } from "react-dom";
 import useEvent from "react-use-event-hook";
-import { LobbyState } from "../../Model/SceneState";
-import { UserId } from "../../Model/ServerMessage";
+import { checkMyUserFlag, LobbyState } from "../../Model/SceneState";
+import { UserValue } from "../../Model/ServerMessage";
+import { GameId } from "../../Model/ServerMessage";
 import { BangConnection, GameChannel } from "../../Model/UseBangConnection";
 import { isMobileDevice } from "../../Utils/MobileCheck";
 import { useMapRef } from "../../Utils/UseMapRef";
 import LoadingScene from "../Loading/Loading";
-import { LobbyContext, getUser } from "../Lobby/Lobby";
+import { getUser, LobbyContext } from "../Lobby/Lobby";
 import AnimationView from "./Animations/AnimationView";
 import CardOverlayView from "./CardOverlayView";
 import { getTokenSprite } from "./CardView";
@@ -23,6 +24,7 @@ import useGameState, { newGameState } from "./Model/UseGameState";
 import PlayerSlotView from "./PlayerSlotView";
 import PlayerView from "./PlayerView";
 import CardChoiceView from "./Pockets/CardChoiceView";
+import FeatsPocket from "./Pockets/FeatsPocket";
 import PocketView from "./Pockets/PocketView";
 import StackPocket from "./Pockets/StackPocket";
 import StationsView from "./Pockets/StationsView";
@@ -32,22 +34,22 @@ import StatusBar from "./StatusBar";
 import "./Style/GameScene.css";
 import "./Style/PlayerGridDesktop.css";
 import "./Style/PlayerGridMobile.css";
-import FeatsPocket from "./Pockets/FeatsPocket";
 
 export interface GameProps {
   connection: BangConnection;
   lobbyState: LobbyState;
+  gameId: GameId;
   gameOptions: GameOptions;
   gameChannel: GameChannel;
   overlayRef: RefObject<HTMLDivElement>;
   muteSounds?: boolean;
 }
 
-const EMPTY_GAME_STATE = newGameState(0);
+const EMPTY_GAME_STATE = newGameState({ gameId: 0, myUserId: 0 });
 export const GameStateContext = createContext(EMPTY_GAME_STATE);
 
-export default function GameScene({ connection, lobbyState, gameOptions, gameChannel, overlayRef, muteSounds }: GameProps) {
-  const { loaded, state, selectorDispatch, gameLogs, gameError, clearGameError } = useGameState(gameChannel, lobbyState.myUserId, muteSounds ?? false);
+export default function GameScene({ connection, lobbyState, gameId, gameOptions, gameChannel, overlayRef, muteSounds }: GameProps) {
+  const { loaded, state, selectorDispatch, gameLogs, gameError, clearGameError } = useGameState(gameChannel, gameId, lobbyState.myUserId, muteSounds ?? false);
   const { table, selector } = state;
 
   const pocketRefs = useMapRef<PocketType, PocketRef>();
@@ -59,7 +61,8 @@ export default function GameScene({ connection, lobbyState, gameOptions, gameCha
 
   useSendGameAction(selector, connection);
 
-  const handleRejoin = (user_id: UserId) => () => connection.sendMessage({ game_rejoin: { user_id }});
+  const isGameOver = table.status.flags.has('game_over');
+  const isLobbyOwner = checkMyUserFlag(lobbyState, 'lobby_owner');
 
   const tracker = useCardTracker(playerRefs, pocketRefs, tokensRef);
   const [overlayState, setCardOverlayState] = useState<OverlayState>();
@@ -68,8 +71,8 @@ export default function GameScene({ connection, lobbyState, gameOptions, gameCha
     || (table.animation.type === 'deck_shuffle' && table.animation.pocket === 'shop_deck')
   ) && (
     <div className="pocket-group">
-      <StackPocket showCount faded pocketRef={setRef('shop_deck')} cards={getTablePocket(table, 'shop_deck')} />
-      <PocketView pocketRef={setRef('shop_selection')} cards={getTablePocket(table, 'shop_selection').slice(0).reverse()} />
+      <StackPocket className="card-faded" showCount pocketRef={setRef('shop_deck')} cards={getTablePocket(table, 'shop_deck')} />
+      <PocketView className="shop-pocket" pocketRef={setRef('shop_selection')} cards={getTablePocket(table, 'shop_selection').slice(0).reverse()} />
     </div>
   );
 
@@ -94,7 +97,7 @@ export default function GameScene({ connection, lobbyState, gameOptions, gameCha
       <div className="feats-row">
         <div className="feats-col">
           <StackPocket slice={2} showCount pocketRef={setRef('feats_deck')} cards={getTablePocket(table, 'feats_deck')} />
-          <StackPocket faded slice={10} pocketRef={setRef('feats_discard')} cards={getTablePocket(table, 'feats_discard')} />
+          <StackPocket className="card-faded" slice={10} pocketRef={setRef('feats_discard')} cards={getTablePocket(table, 'feats_discard')} />
         </div>
         <FeatsPocket pocketRef={setRef('feats')} cards={getTablePocket(table, 'feats')} />
       </div>
@@ -123,7 +126,7 @@ export default function GameScene({ connection, lobbyState, gameOptions, gameCha
       || getTablePocket(table, 'wws_scenario_deck').length !== 0 || getTablePocket(table, 'wws_scenario_card').length !== 0)
     && <div className="pocket-group">
       {(getTablePocket(table, 'scenario_deck').length !== 0 || getTablePocket(table, 'scenario_card').length !== 0) && <>
-        <StackPocket faded showCount pocketRef={setRef('scenario_deck')} cards={getTablePocket(table, 'scenario_deck')} />
+        <StackPocket className="card-faded" showCount pocketRef={setRef('scenario_deck')} cards={getTablePocket(table, 'scenario_deck')} />
         <StackPocket slice={2}
           pocketRef={setRef('scenario_card')}
           cards={getTablePocket(table, 'scenario_card')} />
@@ -142,6 +145,22 @@ export default function GameScene({ connection, lobbyState, gameOptions, gameCha
 
   const movingPlayers = table.animation.type === 'move_players' ? table.animation.players.map(p => p.from) : [];
 
+  const getHandleRejoin = (user: UserValue) => {
+    if (!isGameOver && !table.self_player) {
+      const isRejoinableBot = user.user_id < 0 && (gameOptions?.allow_bot_rejoin ?? false);
+
+      if (user.flags.has('disconnected') || isRejoinableBot) {
+        return () => connection.sendMessage({ game_rejoin: { user_id: user.user_id }});
+      }
+    }
+  };
+
+  const getHandleReplaceBot = (user: UserValue) => {
+    if (!isGameOver && isLobbyOwner && user.flags.has('disconnected')) {
+      return () => connection.sendMessage({ game_replace_bot: { user_id: user.user_id }});
+    }
+  };
+
   const playerViews = table.visible_players.map(player_id => {
     const player = getPlayer(table, player_id);
     const user = getUser(lobbyState.users, player.user_id);
@@ -149,7 +168,8 @@ export default function GameScene({ connection, lobbyState, gameOptions, gameCha
     return <div key={player_id} className="player-grid-item">
       {movingPlayers.includes(player_id)
         ? <PlayerSlotView playerRef={value => playerRefs.set(player_id, value)} />
-        : <PlayerView playerRef={value => playerRefs.set(player_id, value)} gameOptions={gameOptions} user={user} player={player} handleRejoin={handleRejoin(player.user_id)} />}
+        : <PlayerView playerRef={value => playerRefs.set(player_id, value)} user={user} player={player}
+            handleRejoin={getHandleRejoin(user)} handleReplaceBot={getHandleReplaceBot(user)} />}
     </div>;
   });
   

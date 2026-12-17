@@ -18,6 +18,7 @@ export const LABELS: LabelRegistry = {
         all_characters:         "Minden Karakter",
         quick_discard_all:      "Összes kártya gyors eldobása",
         auto_pick_predraw:      "Húzás automatikus végrehajtása",
+        instant_initial_draw:   "Azonnali kezdőhúzás",
         prompt_target_immunity: "Figyelmeztetés immunis célpontnál",
         only_base_characters:   "Csak alap karakterek",
         allow_bot_rejoin:       "Botok irányításának engedélyezése",
@@ -37,6 +38,7 @@ export const LABELS: LabelRegistry = {
         all_characters:         "Minden játékos az összes elérhető karakter közül választhat.",
         quick_discard_all:      "Automatikusan végrehajtja azokat az akciókat, ahol a játékosnak el kell dobnia az összes lapját.",
         auto_pick_predraw:      "Automatikusan kiválasztja melyik kártyára kell \"húzni\" a köröd 1. fázisa előtt.",
+        instant_initial_draw:   "Kihagyja a kártyahúzás animációit a játék elején.",
         prompt_target_immunity: "Figyelmeztet, ha egy, a kijátszott lapra immunis játékost célzol meg.",
         only_base_characters:   "Csak az alapjáték karakterei közül engedélyezi a választást.",
         allow_bot_rejoin:       "Engedélyezi a nézőknek átvenni az irányítást a botok felett.",
@@ -119,6 +121,7 @@ export const LABELS: LabelRegistry = {
         BUTTON_START_GAME: "Játék indítása",
         BUTTON_SPECTATE_ON: "Csatlakozás nézőként",
         BUTTON_SPECTATE_OFF: "Csatlakozás játékosként",
+        BUTTON_CHANGE_PROPIC: "Profilkép módosítása",
         BUTTON_CLEAR_PROPIC: "Profilkép törlése",
         BUTTON_ENABLE_SOUNDS: "Hangok engedélyezése",
         BUTTON_DISABLE_SOUNDS: "Hangok némítása",
@@ -135,6 +138,7 @@ export const LABELS: LabelRegistry = {
         BUTTON_LEAVE_LOBBY: "Lobbi elhagyása",
         BUTTON_DISCONNECT: "Kilépés",
         BUTTON_REJOIN: "Újracsatlakozás",
+        BUTTON_REPLACE_BOT: "Csere botra",
     },
 
     lobby: {
@@ -149,6 +153,8 @@ export const LABELS: LabelRegistry = {
         ERROR_LOBBY_NOT_WAITING: "A lobbi nem várakozik",
         ERROR_LOBBY_NOT_PLAYING: "A lobbi nincs játékban",
         ERROR_LOBBY_NOT_FINISHED: "A lobbi nincs befejezve" ,
+        ERROR_CANNOT_REPLACE_BOT: "Botot nem lehet lecserélni",
+        ERROR_PLAYER_NOT_DISCONNECTED: "A játékos nincs lecsatlakozva",
         ERROR_PASSWORD_INCORRECT: "Helytelen jelszó",
         ERROR_GAME_CHEATS_NOT_ENABLED: "A csalások nincsenek engedélyezve",
         ERROR_TIMER_EXPIRED: "A rendelkezésre álló idő lejárt",
@@ -165,10 +171,12 @@ export const LABELS: LabelRegistry = {
         GET_OPTIONS_DESCRIPTION: cmd => `${cmd} : játék beállításainak kiíratása`,
         SET_OPTION_DESCRIPTION: cmd => `${cmd} név érték : játékbeállítás megváltoztatása`,
         RESET_OPTIONS_DESCRIPTION: cmd => `${cmd} : játék beállítások alaphelyzetbe állítása`,
+        GAME_ID_DESCRIPTION: cmd => `${cmd} : print game id`,
         GIVE_CARD_DESCRIPTION: cmd => `${cmd} kártya_neve : kártya odaadása magadnak`,
         GET_RNG_SEED_DESCRIPTION: cmd => `${cmd} : véletlenszám-generátor seed kiíratása`,
         QUIT_DESCRIPTION: cmd => `${cmd} : lecsatlakozás a szerverről`,
         
+        GAME_ID: id => `Game id: ${id}`,
         GAME_SEED: seed => `A játék seedje ${seed}`,
         
         USER_JOINED_LOBBY: username => `${username} csatlakozott a lobbiba`,

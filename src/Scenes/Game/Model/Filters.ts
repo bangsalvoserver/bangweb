@@ -2,7 +2,7 @@ import { CardSign } from "./CardData";
 import { CardColor, CardFilter, PlayerFilter, PocketType, TagType } from "./CardEnums";
 import { Card, GameTable, getCard, getPlayer, getPlayerCubes, getPlayerPocket, isCardKnown, KnownCard, Player } from "./GameTable";
 import { PlayerId } from "./GameUpdate";
-import { getModifierContext, isCardCurrent, isCardSelected, isPlayerSelected, isResponse, TargetSelector } from "./TargetSelector";
+import { getModifierContext, isCardCurrent, isResponse, TargetSelector } from "./TargetSelector";
 
 export function getTagValue(card: Card, tagType: TagType): number | undefined {
     if (isCardKnown(card) && tagType in card.cardData.tags) {
@@ -164,9 +164,6 @@ const PLAYER_FILTERS: Record<PlayerFilter, PlayerFilterFunction> = {
 }
 
 export function checkPlayerFilter(table: GameTable, selector: TargetSelector, filter: PlayerFilter[], target: Player): boolean {
-    if (isPlayerSelected(selector, target))
-        return false;
-
     if (target.status.flags.has('coffin'))
         return false;
 
@@ -211,7 +208,7 @@ const CARD_FILTERS: Record<CardFilter, CardFilterFunction> = {
 }
 
 export function checkCardFilter(table: GameTable, selector: TargetSelector, filter: CardFilter[], target: Card): boolean {
-    if (isCardSelected(selector, target) || isCardCurrent(selector, target)) return false;
+    if (isCardCurrent(selector, target)) return false;
 
     let hasTargetSet = false;
     let hasSelection = false;

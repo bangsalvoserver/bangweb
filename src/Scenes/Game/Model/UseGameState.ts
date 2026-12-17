@@ -1,15 +1,16 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { Milliseconds, UserId } from "../../../Model/ServerMessage";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { GameId, Milliseconds, UserId } from "../../../Model/ServerMessage";
 import { GameChannel } from "../../../Model/UseBangConnection";
 import { createUnionDispatch, createUnionReducer } from "../../../Utils/UnionUtils";
-import { preloadAssets, usePlaySound } from "../../../Utils/UseAssets";
-import { GameTable, newGameTable } from "./GameTable";
+import { loadCardImage, preloadAssets, usePlaySound } from "../../../Utils/UseAssets";
+import { GameTable, getCardDataBackface, getCardDataImage, newGameTable } from "./GameTable";
 import gameTableReducer from "./GameTableReducer";
-import { GameString, GameUpdate, parseRequestStatus, parseStatusReady, TableUpdate } from "./GameUpdate";
+import { GameString, GameUpdate, parseGameString, parseRequestStatus, parseStatusReady, TableUpdate } from "./GameUpdate";
 import { newTargetSelector, TargetSelector } from "./TargetSelector";
 import targetSelectorReducer, { SelectorUpdate } from "./TargetSelectorReducer";
 
 export interface GameState {
+    gameId: GameId;
     table: GameTable;
     selector: TargetSelector;
 }
@@ -27,16 +28,18 @@ const gameStateReducer = createUnionReducer<GameState, GameStateUpdate>({
     }
 });
 
-export function newGameState(myUserId: UserId): GameState {
+export function newGameState({ gameId, myUserId}: { gameId: GameId, myUserId: UserId }): GameState {
     return {
+        gameId,
         table: newGameTable(myUserId),
         selector: newTargetSelector()
     };
 }
 
-export default function useGameState(gameChannel: GameChannel, myUserId: UserId, muteSounds: boolean) {
+export default function useGameState(gameChannel: GameChannel, gameId: GameId, myUserId: UserId, muteSounds: boolean) {
     const [loaded, setLoaded] = useState(false);
-    const [state, stateDispatch] = useReducer(gameStateReducer, myUserId, newGameState);
+    const initArg = useMemo(() => ({ gameId, myUserId }), [gameId, myUserId]);
+    const [state, stateDispatch] = useReducer(gameStateReducer, initArg, newGameState);
 
     const [gameLogs, setGameLogs] = useState<GameString[]>([]);
     const [gameError, setGameError] = useState<GameString>();
@@ -79,6 +82,14 @@ export default function useGameState(gameChannel: GameChannel, myUserId: UserId,
         };
 
         const handleUpdate = createUnionDispatch<GameUpdate>({
+            add_card_data(message) {
+                const image = getCardDataImage(message.data);
+                if (image.image.length !== 0) loadCardImage(image.image);
+                const backface = getCardDataBackface(message.data);
+                if (backface.image.length !== 0) loadCardImage(backface.image);
+                tableDispatch({ add_card_data: message });
+            },
+
             async preload_assets(message) {
                 animating.current = true;
                 await preloadAssets(message);
@@ -88,16 +99,16 @@ export default function useGameState(gameChannel: GameChannel, myUserId: UserId,
             },
 
             game_error(message) {
-                setGameError(message);
+                setGameError(parseGameString(message));
                 selectorDispatch({ undoSelection: {} });
             },
         
             game_log(message) {
-                setGameLogs(logs => logs.concat(message));
+                setGameLogs(logs => logs.concat(parseGameString(message)));
             },
         
             game_prompt(message) {
-                selectorDispatch({ setPrompt: { type: 'yesno', message, response: false } });
+                selectorDispatch({ setPrompt: { type: 'yesno', message: parseGameString(message), response: false } });
             },
         
             play_sound(sound) {

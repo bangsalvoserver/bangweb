@@ -18,6 +18,7 @@ export const LABELS: LabelRegistry = {
         all_characters:         "Todos los Personajes",
         quick_discard_all:      "Descartar Todo Rápidamente",
         auto_pick_predraw:      "Selección Automática de Desenfundar",
+        instant_initial_draw:   "Robo Inicial Instantáneo",
         prompt_target_immunity: "Aviso de inmunidad del objetivo",
         only_base_characters:   "Solo Personajes Base",
         allow_bot_rejoin:       "Permitir Control de Bots",
@@ -37,6 +38,7 @@ export const LABELS: LabelRegistry = {
         all_characters:         "Cada jugador elige entre todos los personajes disponibles.",
         quick_discard_all:      "Resuelve automáticamente las acciones donde el jugador debe descartar todas las cartas.",
         auto_pick_predraw:      "Elige automáticamente para qué carta \"Desenfundar\" antes de la fase 1 de tu turno.",
+        instant_initial_draw:   "Omite las animaciones de robo al inicio de la partida.",
         prompt_target_immunity: "Muestra un aviso al apuntar a un jugador inmune a la carta jugada.",
         only_base_characters:   "Solo añade personajes del juego base.",
         allow_bot_rejoin:       "Permitir que espectadores tomen control de bots.",
@@ -119,6 +121,7 @@ export const LABELS: LabelRegistry = {
         BUTTON_START_GAME: "Iniciar Juego",
         BUTTON_SPECTATE_ON: "Unirse como espectador",
         BUTTON_SPECTATE_OFF: "Unirse como jugador",
+        BUTTON_CHANGE_PROPIC: "Cambiar foto de perfil",
         BUTTON_CLEAR_PROPIC: "Borrar foto de perfil",
         BUTTON_ENABLE_SOUNDS: "Activar Sonidos",
         BUTTON_DISABLE_SOUNDS: "Desactivar Sonidos",
@@ -135,6 +138,7 @@ export const LABELS: LabelRegistry = {
         BUTTON_LEAVE_LOBBY: "Abandonar Sala",
         BUTTON_DISCONNECT: "Desconectar",
         BUTTON_REJOIN: "Reunirse",
+        BUTTON_REPLACE_BOT: "Reemplazar con Bot",
     },
 
     lobby: {
@@ -149,6 +153,8 @@ export const LABELS: LabelRegistry = {
         ERROR_LOBBY_NOT_WAITING: "La sala no está en espera",
         ERROR_LOBBY_NOT_PLAYING: "La sala no está jugando",
         ERROR_LOBBY_NOT_FINISHED: "La sala no ha terminado",
+        ERROR_CANNOT_REPLACE_BOT: "No se puede reemplazar a un bot",
+        ERROR_PLAYER_NOT_DISCONNECTED: "El jugador no está desconectado",
         ERROR_PASSWORD_INCORRECT: "Contraseña incorrecta",
         ERROR_GAME_CHEATS_NOT_ENABLED: "Los trucos no están activados",
         ERROR_TIMER_EXPIRED: "El temporizador ha expirado",
@@ -165,10 +171,12 @@ export const LABELS: LabelRegistry = {
         GET_OPTIONS_DESCRIPTION: cmd => `${cmd} : muestra las opciones del juego`,
         SET_OPTION_DESCRIPTION: cmd => `${cmd} nombre valor : establecer una opción del juego`,
         RESET_OPTIONS_DESCRIPTION: cmd => `${cmd} : reiniciar las opciones del juego`,
+        GAME_ID_DESCRIPTION: cmd => `${cmd} : print game id`,
         GIVE_CARD_DESCRIPTION: cmd => `${cmd} nombre_de_carta : darte una carta a ti mismo`,
         GET_RNG_SEED_DESCRIPTION: cmd => `${cmd} : muestra la semilla del generador aleatorio`,
         QUIT_DESCRIPTION: cmd => `${cmd} : desconectar del servidor`,
 
+        GAME_ID: id => `Game id: ${id}`,
         GAME_SEED: seed => `La semilla del juego es ${seed}`,
 
         USER_JOINED_LOBBY: username => `${username} se unió a la sala`,

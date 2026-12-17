@@ -3,11 +3,16 @@ import { editById, editByIds, removeById, removeByIds } from "../../../Utils/Rec
 import { createUnionReducer } from "../../../Utils/UnionUtils";
 import { CARD_SLOT_ID_FROM, CARD_SLOT_ID_TO } from "../Pockets/CardSlot";
 import { GameFlag, TablePocketType } from "./CardEnums";
-import { CardRecord, GameTable, getCard, getCardImage, getPlayer, getTablePocket, newCard, newPlayer, newPocketId, PlayerRecord } from "./GameTable";
+import { CardRecord, GameTable, getCard, getCardData, getCardImage, getPlayer, getTablePocket, newCard, newPlayer, newPocketId, PlayerRecord } from "./GameTable";
 import { addTokens, addToPocket, clearAnimation, exchangeCard, moveCardToEnd, removeFromPocket, setAnimation } from "./GameTableEdit";
 import { TableUpdate } from "./GameUpdate";
 
 const gameTableReducer = createUnionReducer<GameTable, TableUpdate>({
+
+    // Registers the cardData in table.cardData by order
+    add_card_data({ order, data }) {
+        return { ...this, cardData: { ...this.cardData, [order]: data }};
+    },
     
     /// Creates new cards and adds them in the specified pocket
     add_cards ({ card_ids, pocket, player }) {
@@ -227,7 +232,7 @@ const gameTableReducer = createUnionReducer<GameTable, TableUpdate>({
     },
 
     // Sets the cardData field
-    show_card ({ card, info, duration }) {
+    show_card ({ card, order, duration }) {
         let [pockets, players] = [this.pockets, this.players];
 
         const pocket = getCard(this, card).pocket;
@@ -239,7 +244,7 @@ const gameTableReducer = createUnionReducer<GameTable, TableUpdate>({
         return {
             ...this, pockets, players,
             cards: editById(this.cards, card, card => setAnimation(
-                { ...card, cardData: info },
+                { ...card, cardData: getCardData(this, order) },
                 { type: 'flipping', duration }
             ))
         };
@@ -257,14 +262,14 @@ const gameTableReducer = createUnionReducer<GameTable, TableUpdate>({
     },
 
     // Changes one card for another
-    exchange_card({ card, new_card, info, duration }) {
+    exchange_card({ card, new_card, order, duration }) {
         const oldCard = getCard(this, card);
         const [pockets, players] = exchangeCard(this.pockets, this.players, oldCard.pocket, card, new_card);
 
         const cards = {
             ...removeById(this.cards, card),
             [new_card]: setAnimation(
-                newCard(new_card, info, oldCard.pocket),
+                newCard(new_card, getCardData(this, order), oldCard.pocket),
                 { type: 'flipping', backface: getCardImage(oldCard), duration }
             )
         };

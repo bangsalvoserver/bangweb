@@ -2,7 +2,6 @@ import { Dispatch } from "react";
 import Button from "../../Components/Button";
 import { getLabel, useLanguage } from "../../Locale/Registry";
 import GameStringComponent from "./GameStringComponent";
-import { isCardKnown } from "./Model/GameTable";
 import { GameString } from "./Model/GameUpdate";
 import { GamePrompt } from "./Model/TargetSelector";
 import { SelectorUpdate } from "./Model/TargetSelectorReducer";
@@ -33,14 +32,9 @@ export default function PromptView({ prompt, selectorDispatch }: PromptProps) {
         const card = prompt.card;
 
         const message: GameString = {
-            format_str: 'PROMPT_PLAY_OR_PICK',
-            format_args: [
-                {
-                    card: isCardKnown(card) ? {
-                        name: card.cardData.name,
-                        sign: card.cardData.sign
-                    } : {}
-                }
+            format: 'PROMPT_PLAY_OR_PICK',
+            args: [
+                { type: 'card', value: card}
             ]
         };
 

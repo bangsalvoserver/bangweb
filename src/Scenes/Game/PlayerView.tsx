@@ -1,7 +1,5 @@
 import { CSSProperties, Ref, RefObject, useContext, useImperativeHandle, useRef } from "react";
-import Button from "../../Components/Button";
 import PlayerIcon from "../../Components/PlayerIcon";
-import { getLabel, useLanguage } from "../../Locale/Registry";
 import { UserValue } from "../../Model/ServerMessage";
 import { getDivRect, Rect } from "../../Utils/Rect";
 import { useMapRef } from "../../Utils/UseMapRef";
@@ -10,23 +8,24 @@ import { getTokenSprite } from "./CardView";
 import { GameStateContext } from "./GameScene";
 import { PocketType, TokenType } from "./Model/CardEnums";
 import { PlayerRef, PocketRef } from "./Model/CardTracker";
+import { isAlive, isGhost } from "./Model/Filters";
 import { GameTable, getPlayerPocket, Player } from "./Model/GameTable";
-import { CardId, GameOptions } from "./Model/GameUpdate";
+import { CardId } from "./Model/GameUpdate";
 import { useSelectorConfirm } from "./Model/SelectorConfirm";
 import { isPlayerSelected, isPlayerSkipped, isResponse, isValidPlayerTarget, TargetSelector } from "./Model/TargetSelector";
+import PlayerMenu from "./PlayerMenu";
 import PocketView from "./Pockets/PocketView";
 import StackPocket from "./Pockets/StackPocket";
 import RoleView from "./RoleView";
 import "./Style/PlayerAnimations.css";
 import "./Style/PlayerView.css";
-import { isAlive, isGhost } from "./Model/Filters";
 
 export interface PlayerProps {
-    gameOptions?: GameOptions;
     playerRef?: Ref<PlayerRef>;
     user: UserValue;
     player: Player;
     handleRejoin?: () => void;
+    handleReplaceBot?: () => void;
 }
 
 function getSelectorPlayerClass(table: GameTable, selector: TargetSelector, player: Player): string {
@@ -77,10 +76,9 @@ function clampedPocket(pocket: PocketRef, scrollRef: RefObject<Element>): Pocket
     };
 }
 
-export default function PlayerView({ playerRef, gameOptions, user, player, handleRejoin }: PlayerProps) {
+export default function PlayerView({ playerRef, user, player, handleRejoin, handleReplaceBot }: PlayerProps) {
     const { table, selector } = useContext(GameStateContext);
     const { handleClickPlayer } = useSelectorConfirm();
-    const language = useLanguage();
 
     const pocketRefs = useMapRef<PocketType, PocketRef>();
     const divRef = useRef<HTMLDivElement>(null);
@@ -113,10 +111,6 @@ export default function PlayerView({ playerRef, gameOptions, user, player, handl
     const isWinner = player.status.flags.has('winner');
     const isSkipTurn = player.status.flags.has('skip_turn');
     const hasDynamiteStick = player.status.flags.has('stick_of_dynamite');
-    
-    const isDisconnected = user.flags.has('disconnected');
-    const isRejoinableBot = user.user_id < 0 && (gameOptions?.allow_bot_rejoin ?? false);
-    const canRejoin = !table.self_player && (isDisconnected || isRejoinableBot) && !isGameOver;
 
     let classes = ['player-view'];
     if (isWinner) {
@@ -228,7 +222,7 @@ export default function PlayerView({ playerRef, gameOptions, user, player, handl
         </div>
         <div className='player-propic'>
             <LobbyUser user={user} align='horizontal' noUserIcons>
-                { canRejoin && <Button className="button-rejoin" onClick={handleRejoin} color="green">{getLabel(language, 'ui','BUTTON_REJOIN')}</Button> }
+                <PlayerMenu handleRejoin={handleRejoin} handleReplaceBot={handleReplaceBot} />
             </LobbyUser>
         </div>
     </div>

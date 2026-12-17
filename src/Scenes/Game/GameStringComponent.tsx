@@ -1,12 +1,11 @@
 import React, { useContext } from "react";
 import { CardRegistryEntry, getLabel, getRegistries, Language, useLanguage } from "../../Locale/Registry";
-import { createUnionDispatch } from "../../Utils/UnionUtils";
 import { getUser, LobbyContext } from "../Lobby/Lobby";
 import { clipUsername } from "../Lobby/LobbyUser";
 import CardSignView from "./CardSignView";
 import { GameStateContext } from "./GameScene";
 import { CardSign } from "./Model/CardData";
-import { getPlayer } from "./Model/GameTable";
+import { GameTable, getCardData, getPlayer, isCardKnown } from "./Model/GameTable";
 import { FormatArg, GameString, PlayerId } from "./Model/GameUpdate";
 import "./Style/GameStringComponent.css";
 
@@ -71,25 +70,48 @@ function UnknownPlayer() {
     );
 }
 
-const transformFormatArg = createUnionDispatch<FormatArg, number | JSX.Element>({
-    integer: value => value,
-    card: ({ name, sign }) => name ? <LocalizedCardName name={name} sign={sign} /> : <UnknownCard />,
-    player: id => id ? <PlayerNameView id={id} /> : <UnknownPlayer />
-});
+function transformFormatArg(table: GameTable, arg: FormatArg): number | JSX.Element {
+    switch (arg.type) {
+        case 'number':
+            return arg.value;
+        case 'order':
+            if (arg.value) {
+                const cardData = getCardData(table, arg.value);
+                return <LocalizedCardName name={cardData.name} sign={cardData.sign} />;
+            } else {
+                return <UnknownCard />;
+            }
+        case 'card':
+            if (isCardKnown(arg.value)) {
+                return <LocalizedCardName name={arg.value.cardData.name} sign={arg.value.cardData.sign} />;
+            } else {
+                return <UnknownCard />;
+            }
+        case 'player':
+            if (arg.value) {
+                return <PlayerNameView id={arg.value} />;
+            } else {
+                return <UnknownPlayer />;
+            }
+        default:
+            throw new Error('Invalid FormatArg type');
+    }
+}
 
 const GameStringComponent = React.memo(({ message }: GameStringProps) => {
+    const { table } = useContext(GameStateContext);
     const language = useLanguage();
     const { gameStringRegistry } = getRegistries(language);
 
-    if (message.format_str in gameStringRegistry) {
-        const value = gameStringRegistry[message.format_str];
+    if (message.format in gameStringRegistry) {
+        const value = gameStringRegistry[message.format];
         if (typeof value === 'function') {
-            return value(...message.format_args.map(transformFormatArg))
+            return value(...message.args.map(arg => transformFormatArg(table, arg)))
         } else {
             return value;
         }
     } else {
-        return <>{message.format_str}</>;
+        return <>{message.format}</>;
     }
 });
 

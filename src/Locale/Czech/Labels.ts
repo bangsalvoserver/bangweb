@@ -18,6 +18,7 @@ export const LABELS: LabelRegistry = {
         all_characters:         "Všechny postavy",
         quick_discard_all:      "Rychle zahodit vše",
         auto_pick_predraw:      "Automatický tah karet před tahem",
+        instant_initial_draw:   "Okamžité úvodní líznutí karet",
         prompt_target_immunity: "Prompt na imunitu cílů",
         only_base_characters:   "Jen základní postavy",
         allow_bot_rejoin:       "Povolit převzetí botů",
@@ -37,6 +38,7 @@ export const LABELS: LabelRegistry = {
         all_characters:         "Každý hráč si vybírá ze všech dostupných postav.",
         quick_discard_all:      "Automaticky vyřeší akce, kdy hráč musí zahodit všechny karty.",
         auto_pick_predraw:      "Automaticky vybere kartu, kterou budeš 'táhnout' před fází 1 tvého tahu.",
+        instant_initial_draw:   "Přeskočí animace líznutí karet na začátku hry.",
         prompt_target_immunity: "Promt když cílíš na hráče který je imunní na hranou kartu.",
         only_base_characters:   "Přidá jen postavy ze základní hry.",
         allow_bot_rejoin:       "Umožní divákům převzít kontrolu nad boty.",
@@ -121,6 +123,7 @@ export const LABELS: LabelRegistry = {
         BUTTON_START_GAME: "Spustit hru",
         BUTTON_SPECTATE_ON: "Připojit se jako divák",
         BUTTON_SPECTATE_OFF: "Připojit se jako hráč",
+        BUTTON_CHANGE_PROPIC: "Změnit profilovku",
         BUTTON_CLEAR_PROPIC: "Smazat profilovku",
         BUTTON_ENABLE_SOUNDS: "Zapnout zvuky",
         BUTTON_DISABLE_SOUNDS: "Vypnout zvuky",
@@ -137,6 +140,7 @@ export const LABELS: LabelRegistry = {
         BUTTON_LEAVE_LOBBY: "Opustit lobby",
         BUTTON_DISCONNECT: "Odpojit",
         BUTTON_REJOIN: "Vrátit se",
+        BUTTON_REPLACE_BOT: "Nahradit botem",
     },
 
     lobby: {
@@ -151,6 +155,8 @@ export const LABELS: LabelRegistry = {
         ERROR_LOBBY_NOT_WAITING: "Lobby není v čekání",
         ERROR_LOBBY_NOT_PLAYING: "Lobby není v hraní",
         ERROR_LOBBY_NOT_FINISHED: "Lobby není dokončená",
+        ERROR_CANNOT_REPLACE_BOT: "Nelze nahradit bota",
+        ERROR_PLAYER_NOT_DISCONNECTED: "Hráč není odpojen",
         ERROR_PASSWORD_INCORRECT: "Špatné heslo",
         ERROR_GAME_CHEATS_NOT_ENABLED: "Cheaty nejsou povolené",
         ERROR_TIMER_EXPIRED: "Vypršel čas",
@@ -167,10 +173,12 @@ export const LABELS: LabelRegistry = {
         GET_OPTIONS_DESCRIPTION: cmd => `${cmd} : zobrazí možnosti hry`,
         SET_OPTION_DESCRIPTION: cmd => `${cmd} name value : nastaví možnost hry`,
         RESET_OPTIONS_DESCRIPTION: cmd => `${cmd} : resetuje možnosti hry`,
+        GAME_ID_DESCRIPTION: cmd => `${cmd} : print game id`,
         GIVE_CARD_DESCRIPTION: cmd => `${cmd} card_name : vezme si kartu`,
         GET_RNG_SEED_DESCRIPTION: cmd => `${cmd} : zobrazí seed hry`,
         QUIT_DESCRIPTION: cmd => `${cmd} : odpojí se ze serveru`,
         
+        GAME_ID: id => `Game id: ${id}`,
         GAME_SEED: seed => `Seed hry je ${seed}`,
         
         USER_JOINED_LOBBY: username => `${username} vstoupil do lobby`,

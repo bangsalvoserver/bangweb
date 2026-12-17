@@ -18,6 +18,7 @@ export const LABELS: LabelRegistry = {
         all_characters:         "All Characters",
         quick_discard_all:      "Quick Discard All",
         auto_pick_predraw:      "Auto Pick Predraw",
+        instant_initial_draw:   "Instant Initial Draw",
         prompt_target_immunity: "Prompt on target immunity",
         only_base_characters:   "Only Base Characters",
         allow_bot_rejoin:       "Allow Bot Control",
@@ -41,6 +42,7 @@ export const LABELS: LabelRegistry = {
 >>>>>>> c7b859b (feat: add All Characters checkbox to lobby options)
         quick_discard_all:      "Automatically resolve actions where the player must discard every card.",
         auto_pick_predraw:      "Automatically choose which card to \"draw\" for before phase 1 of your turn.",
+        instant_initial_draw:   "Skip drawing animations at the start of the game.",
         prompt_target_immunity: "Prompt when targeting a player that is immune to the played card.",
         only_base_characters:   "Only add characters from the base game.",
         allow_bot_rejoin:       "Allow spectators to take control of bots.",
@@ -125,6 +127,7 @@ export const LABELS: LabelRegistry = {
         BUTTON_START_GAME: "Start Game",
         BUTTON_SPECTATE_ON: "Join as spectator",
         BUTTON_SPECTATE_OFF: "Join as player",
+        BUTTON_CHANGE_PROPIC: "Change profile picture",
         BUTTON_CLEAR_PROPIC: "Clear profile picture",
         BUTTON_ENABLE_SOUNDS: "Enable Sounds",
         BUTTON_DISABLE_SOUNDS: "Disable Sounds",
@@ -141,6 +144,7 @@ export const LABELS: LabelRegistry = {
         BUTTON_LEAVE_LOBBY: "Leave Lobby",
         BUTTON_DISCONNECT: "Disconnect",
         BUTTON_REJOIN: "Rejoin",
+        BUTTON_REPLACE_BOT: "Replace with Bot",
     },
 
     lobby: {
@@ -155,6 +159,8 @@ export const LABELS: LabelRegistry = {
         ERROR_LOBBY_NOT_WAITING: "Lobby not waiting",
         ERROR_LOBBY_NOT_PLAYING: "Lobby not playing",
         ERROR_LOBBY_NOT_FINISHED: "Lobby not finished" ,
+        ERROR_CANNOT_REPLACE_BOT: "Cannot replace a bot",
+        ERROR_PLAYER_NOT_DISCONNECTED: "Player is not disconnected",
         ERROR_PASSWORD_INCORRECT: "Password incorrect",
         ERROR_GAME_CHEATS_NOT_ENABLED: "Cheats are not enabled",
         ERROR_TIMER_EXPIRED: "Timer has expired",
@@ -171,10 +177,12 @@ export const LABELS: LabelRegistry = {
         GET_OPTIONS_DESCRIPTION: cmd => `${cmd} : print game options`,
         SET_OPTION_DESCRIPTION: cmd => `${cmd} name value : set a game option`,
         RESET_OPTIONS_DESCRIPTION: cmd => `${cmd} : reset game options`,
+        GAME_ID_DESCRIPTION: cmd => `${cmd} : print game id`,
         GIVE_CARD_DESCRIPTION: cmd => `${cmd} card_name : give yourself a card`,
         GET_RNG_SEED_DESCRIPTION: cmd => `${cmd} : print rng seed`,
         QUIT_DESCRIPTION: cmd => `${cmd} : disconnect from server`,
         
+        GAME_ID: id => `Game id: ${id}`,
         GAME_SEED: seed => `The game seed is ${seed}`,
         
         USER_JOINED_LOBBY: username => `${username} joined the lobby`,
