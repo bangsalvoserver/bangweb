@@ -173,6 +173,7 @@ export const LABELS: LabelRegistry = {
         RESET_OPTIONS_DESCRIPTION: cmd => `${cmd} : resetuje možnosti hry`,
         GAME_ID_DESCRIPTION: cmd => `${cmd} : print game id`,
         GIVE_CARD_DESCRIPTION: cmd => `${cmd} card_name : vezme si kartu`,
+        GIVE_GOLD_DESCRIPTION: cmd => `${cmd} množství : přidá ti zlato`,
         GET_RNG_SEED_DESCRIPTION: cmd => `${cmd} : zobrazí seed hry`,
         QUIT_DESCRIPTION: cmd => `${cmd} : odpojí se ze serveru`,
         
