@@ -172,8 +172,8 @@ export const LABELS: LabelRegistry = {
         SET_OPTION_DESCRIPTION: cmd => `${cmd} név érték : játékbeállítás megváltoztatása`,
         RESET_OPTIONS_DESCRIPTION: cmd => `${cmd} : játék beállítások alaphelyzetbe állítása`,
         GAME_ID_DESCRIPTION: cmd => `${cmd} : print game id`,
-        GIVE_CARD_DESCRIPTION: cmd => `${cmd} kártya_neve : kártya odaadása magadnak`,
-        GIVE_GOLD_DESCRIPTION: cmd => `${cmd} mennyiség : arany hozzáadása magadnak`,
+        GIVE_CARD_DESCRIPTION: cmd => `${cmd} kártya_neve : (csalás) kártya odaadása magadnak`,
+        GIVE_GOLD_DESCRIPTION: cmd => `${cmd} mennyiség : (csalás) arany hozzáadása magadnak`,
         GET_RNG_SEED_DESCRIPTION: cmd => `${cmd} : véletlenszám-generátor seed kiíratása`,
         QUIT_DESCRIPTION: cmd => `${cmd} : lecsatlakozás a szerverről`,
         

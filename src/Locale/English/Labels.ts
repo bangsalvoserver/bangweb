@@ -172,8 +172,8 @@ export const LABELS: LabelRegistry = {
         SET_OPTION_DESCRIPTION: cmd => `${cmd} name value : set a game option`,
         RESET_OPTIONS_DESCRIPTION: cmd => `${cmd} : reset game options`,
         GAME_ID_DESCRIPTION: cmd => `${cmd} : print game id`,
-        GIVE_CARD_DESCRIPTION: cmd => `${cmd} card_name : give yourself a card`,
-        GIVE_GOLD_DESCRIPTION: cmd => `${cmd} amount : give yourself gold`,
+        GIVE_CARD_DESCRIPTION: cmd => `${cmd} card_name : (cheat) give yourself a card`,
+        GIVE_GOLD_DESCRIPTION: cmd => `${cmd} amount : (cheat) give yourself gold`,
         GET_RNG_SEED_DESCRIPTION: cmd => `${cmd} : print rng seed`,
         QUIT_DESCRIPTION: cmd => `${cmd} : disconnect from server`,
         

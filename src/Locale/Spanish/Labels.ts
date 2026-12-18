@@ -172,8 +172,8 @@ export const LABELS: LabelRegistry = {
         SET_OPTION_DESCRIPTION: cmd => `${cmd} nombre valor : establecer una opción del juego`,
         RESET_OPTIONS_DESCRIPTION: cmd => `${cmd} : reiniciar las opciones del juego`,
         GAME_ID_DESCRIPTION: cmd => `${cmd} : print game id`,
-        GIVE_CARD_DESCRIPTION: cmd => `${cmd} nombre_de_carta : darte una carta a ti mismo`,
-        GIVE_GOLD_DESCRIPTION: cmd => `${cmd} cantidad : darte oro a ti mismo`,
+        GIVE_CARD_DESCRIPTION: cmd => `${cmd} nombre_de_carta : (trampa) darte una carta a ti mismo`,
+        GIVE_GOLD_DESCRIPTION: cmd => `${cmd} cantidad : (trampa) darte oro a ti mismo`,
         GET_RNG_SEED_DESCRIPTION: cmd => `${cmd} : muestra la semilla del generador aleatorio`,
         QUIT_DESCRIPTION: cmd => `${cmd} : desconectar del servidor`,
 
