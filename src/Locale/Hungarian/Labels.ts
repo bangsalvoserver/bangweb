@@ -183,7 +183,8 @@ export const LABELS: LabelRegistry = {
         USER_JOINED_LOBBY: username => `${username} csatlakozott a lobbiba`,
         USER_LEFT_LOBBY: username => `${username} elhagyta a lobbit`,
 
-        GAME_ERROR: message => `JÁTÉK HIBA: ${message}`
+        GAME_ERROR: message => `JÁTÉK HIBA: ${message}`,
+        UNKNOWN_ERROR: message => `ISMERETLEN HIBA: ${message}`
     },
 
     server: {

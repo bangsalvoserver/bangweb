@@ -183,7 +183,8 @@ export const LABELS: LabelRegistry = {
         USER_JOINED_LOBBY: username => `${username} joined the lobby`,
         USER_LEFT_LOBBY: username => `${username} left the lobby`,
 
-        GAME_ERROR: message => `GAME ERROR: ${message}`
+        GAME_ERROR: message => `GAME ERROR: ${message}`,
+        UNKNOWN_ERROR: message => `UNKNOWN ERROR: ${message}`
     },
 
     server: {
