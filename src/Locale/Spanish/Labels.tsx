@@ -1,3 +1,4 @@
+import { UsernameTag } from "../../Components/LobbyChat";
 import { LabelRegistry } from "../Registry";
 
 export const LABELS: LabelRegistry = {
@@ -180,8 +181,8 @@ export const LABELS: LabelRegistry = {
         GAME_ID: id => `Game id: ${id}`,
         GAME_SEED: seed => `La semilla del juego es ${seed}`,
 
-        USER_JOINED_LOBBY: username => `${username} se unió a la sala`,
-        USER_LEFT_LOBBY: username => `${username} abandonó la sala`,
+        USER_JOINED_LOBBY: user_id => <><UsernameTag user_id={parseInt(user_id)} /> se unió a la sala</>,
+        USER_LEFT_LOBBY: user_id => <><UsernameTag user_id={parseInt(user_id)} /> abandonó la sala</>,
 
         GAME_ERROR: message => `ERROR DEL JUEGO: ${message}`,
         UNKNOWN_ERROR: message => `ERROR DESCONOCIDO: ${message}`

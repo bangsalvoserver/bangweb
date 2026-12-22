@@ -36,8 +36,6 @@ export interface LobbyRemoved {
     lobby_id: LobbyId;
 }
 
-export type LobbyChatFlag = 'is_read' | 'translated';
-
 export type LobbyUserFlag = 'disconnected' | 'lobby_owner' | 'spectator' | 'muted';
 
 interface UserValueBase<K extends ParseState> {
@@ -55,23 +53,23 @@ export function parseUserValue(user: RawUserValue): UserValue {
     return { ...user, flags: parseContainer(user.flags) };
 }
 
-export type LobbyChatArg =
-    {user: UserId} |
-    {integer: number} |
-    {string: string};
-
-interface ChatMessageBase<K extends ParseState> {
+export interface RawChatMessage {
     user_id: number;
     message: string;
-    args: LobbyChatArg[];
-    flags: Container<K, LobbyChatFlag>;
+    args: string[];
+    translated: boolean;
 }
 
-export type RawChatMessage = ChatMessageBase<'raw'>;
-export type ChatMessage = ChatMessageBase<'parsed'>;
+export interface ChatMessage extends RawChatMessage {
+    history: boolean;
+}
 
 export function parseChatMessage(message: RawChatMessage): ChatMessage {
-    return { ...message, flags: parseContainer(message.flags) };
+    return { ...message, history: false };
+}
+
+export function parseChatHistory(message: RawChatMessage): ChatMessage {
+    return { ...message, history: true };
 }
 
 export interface GameStarted {
@@ -89,5 +87,6 @@ export type ServerMessage =
     {lobby_user_update: RawUserValue} |
     {lobby_kick: Empty} |
     {lobby_chat: RawChatMessage} |
+    {lobby_chat_history: RawChatMessage} |
     {game_update: GameUpdate} |
     {game_started: GameStarted};

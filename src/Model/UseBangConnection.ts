@@ -9,7 +9,7 @@ import { useSettings } from "./AppSettings";
 import { ClientMessage } from "./ClientMessage";
 import Env from "./Env";
 import { defaultCurrentScene, sceneReducer } from "./SceneState";
-import { parseChatMessage, parseUserValue, ServerMessage } from "./ServerMessage";
+import { parseChatHistory, parseChatMessage, parseUserValue, ServerMessage } from "./ServerMessage";
 
 export type GameChannel = Channel<GameUpdate>;
 
@@ -99,6 +99,9 @@ export default function useBangConnection() {
         },
         lobby_chat(message) {
             sceneDispatch({ addLobbyChatMessage: parseChatMessage(message) });
+        },
+        lobby_chat_history(message) {
+            sceneDispatch({ addLobbyChatMessage: parseChatHistory(message) });
         },
         game_update(update) {
             gameChannel.update(update);

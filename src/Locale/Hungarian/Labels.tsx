@@ -1,3 +1,4 @@
+import { UsernameTag } from "../../Components/LobbyChat";
 import { LabelRegistry } from "../Registry";
 
 export const LABELS: LabelRegistry = {
@@ -180,8 +181,8 @@ export const LABELS: LabelRegistry = {
         GAME_ID: id => `Game id: ${id}`,
         GAME_SEED: seed => `A játék seedje ${seed}`,
         
-        USER_JOINED_LOBBY: username => `${username} csatlakozott a lobbiba`,
-        USER_LEFT_LOBBY: username => `${username} elhagyta a lobbit`,
+        USER_JOINED_LOBBY: user_id => <><UsernameTag user_id={parseInt(user_id)} /> csatlakozott a lobbiba</>,
+        USER_LEFT_LOBBY: user_id => <><UsernameTag user_id={parseInt(user_id)} /> elhagyta a lobbit</>,
 
         GAME_ERROR: message => `JÁTÉK HIBA: ${message}`,
         UNKNOWN_ERROR: message => `ISMERETLEN HIBA: ${message}`

@@ -20,7 +20,7 @@ export interface CardRegistryEntry {
 
 export type CardRegistry = Record<string, CardRegistryEntry>;
 
-export type LabelGroupRegistry = Record<string, Format<string, string>>;
+export type LabelGroupRegistry = Record<string, Format<string, string | JSX.Element>>;
 export type LabelRegistry = Record<string, LabelGroupRegistry>;
 
 export type GameStringRegistry = Record<string, Format<number | JSX.Element, JSX.Element>>;
@@ -47,7 +47,7 @@ export function hasLabel(language: Language, group: string, name: string) {
     return false;
 }
 
-export function getLabel(language: Language, group: string, name: string, ...formatArgs: string[]): string {
+export function getLabelRaw(language: Language, group: string, name: string, ...formatArgs: string[]): string | JSX.Element {
     const { labelRegistry } = getRegistries(language);
     if (group in labelRegistry) {
         const labelGroup = labelRegistry[group];
@@ -63,12 +63,16 @@ export function getLabel(language: Language, group: string, name: string, ...for
     return group + '.' + name;
 }
 
+export function getLabel(language: Language, group: string, name: string, ...formatArgs: string[]): string {
+    return getLabelRaw(language, group, name, ...formatArgs).toString();
+}
+
 async function loadRegistries(language: Language): Promise<LanguageRegistries> {
     const folder = LANGUAGES[language][0];
     
     const [cardRegistry, labelRegistry, gameStringRegistry] = await Promise.all([
         import(`./${folder}/Cards.tsx`).then(value => value.CARDS as CardRegistry),
-        import(`./${folder}/Labels.ts`).then(value => value.LABELS as LabelRegistry),
+        import(`./${folder}/Labels.tsx`).then(value => value.LABELS as LabelRegistry),
         import(`./${folder}/GameStrings.tsx`).then(value => value.GAME_STRINGS as GameStringRegistry)
     ]);
 

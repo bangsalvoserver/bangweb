@@ -1,24 +1,33 @@
-import { SyntheticEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { getLabel, useLanguage } from "../Locale/Registry";
-import { LobbyState } from "../Model/SceneState";
-import { ChatMessage, LobbyChatArg } from "../Model/ServerMessage";
+import { SyntheticEvent, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { getLabel, getLabelRaw, useLanguage } from "../Locale/Registry";
+import { ChatMessage, UserId } from "../Model/ServerMessage";
 import { BangConnection } from "../Model/UseBangConnection";
-import { getUser } from "../Scenes/Lobby/Lobby";
+import { getUser, LobbyContext } from "../Scenes/Lobby/Lobby";
 import { clipUsername } from "../Scenes/Lobby/LobbyUser";
 import { countIf } from "../Utils/ArrayUtils";
 import { isMobileDevice } from "../Utils/MobileCheck";
-import { createUnionDispatch } from "../Utils/UnionUtils";
 import useCloseOnLoseFocus from "../Utils/UseCloseOnLoseFocus";
 import usePrevious from "../Utils/UsePrevious";
-import "./Style/LobbyChat.css";
 import { CHAT_ICON } from "./Icons/ChatIcon";
+import "./Style/LobbyChat.css";
+
+export function UsernameTag({ user_id }: { user_id: UserId }) {
+    const language = useLanguage();
+    const { users } = useContext(LobbyContext);
+
+    const user = getUser(users, user_id);
+    const username = clipUsername(language, user.username);
+
+    return <span className='username'>{username}</span>
+}
 
 export interface ChatProps {
     connection: BangConnection;
-    lobbyState: LobbyState;
 }
 
-export default function LobbyChat({ connection, lobbyState: { myUserId, users, chatMessages: messages } }: ChatProps) {
+export default function LobbyChat({ connection }: ChatProps) {
+    const { chatMessages: messages, myUserId } = useContext(LobbyContext);
+
     const messagesEnd = useRef<HTMLDivElement>(null);
     const inputMessage = useRef<HTMLInputElement>(null);
     
@@ -26,7 +35,7 @@ export default function LobbyChat({ connection, lobbyState: { myUserId, users, c
     
     const [isChatOpen, setIsChatOpen, chatRef] = useCloseOnLoseFocus<HTMLDivElement>();
     
-    const countMessages = useMemo(() => countIf(messages, m => !m.flags.has('is_read')), [messages]);
+    const countMessages = useMemo(() => countIf(messages, m => !m.history), [messages]);
     const prevCountMessages = usePrevious(countMessages) ?? 0;
 
     const [numReadMessages, setNumReadMessages] = useState(0);
@@ -76,24 +85,21 @@ export default function LobbyChat({ connection, lobbyState: { myUserId, users, c
         }
     };
 
-    const transformChatArg = useMemo(() => createUnionDispatch<LobbyChatArg, string>({
-        user: user_id => clipUsername(language, getUser(users, user_id).username),
-        integer: value => value.toString(),
-        string: value => value
-    }), [language, users]);
-
     const MessageTag = useCallback((props: ChatMessage) => {
-        if (props.user_id === 0) {
-            if (props.flags.has('translated')) {
-                return <p className='server-message'>{getLabel(language, 'chat', props.message, ...props.args.map(transformChatArg))}</p>;
+        return props.message.split('\n').map((line, index) => {
+            const translated = props.translated
+                ? getLabelRaw(language, 'chat', line, ...props.args)
+                : line;
+                
+            if (props.user_id === 0) {
+                return <p key={index} className='server-message'>{translated}</p>;
             } else {
-                return props.message.split('\n').map((line, index) => <p key={index} className='server-message'>{line}</p>);
+                return <p key={index} className={props.user_id === myUserId ? 'text-right' : ''}>
+                    <UsernameTag user_id={props.user_id} /> : {translated}
+                </p>;
             }
-        } else {
-            const pClass = props.user_id === myUserId ? 'text-right' : '';
-            return <p className={pClass}><span className='username'>{clipUsername(language, getUser(users, props.user_id).username)}</span> : {props.message}</p>;
-        }
-    }, [language, users, myUserId, transformChatArg]);
+        });
+    }, [language, myUserId]);
 
     return <div ref={chatRef} className="lobby-chat-outer">
         <button className='
