@@ -72,7 +72,7 @@ export function parseChatHistory(message: RawChatMessage): ChatMessage {
     return { ...message, history: true };
 }
 
-export interface GameStarted {
+export interface GameEnded {
     game_id: GameId;
 }
 
@@ -89,4 +89,5 @@ export type ServerMessage =
     {lobby_chat: RawChatMessage} |
     {lobby_chat_history: RawChatMessage} |
     {game_update: GameUpdate} |
-    {game_started: GameStarted};
+    {game_started: Empty} |
+    {game_ended: GameEnded};

@@ -38,18 +38,18 @@ import "./Style/PlayerGridMobile.css";
 export interface GameProps {
   connection: BangConnection;
   lobbyState: LobbyState;
-  gameId: GameId;
+  gameId?: GameId;
   gameOptions: GameOptions;
   gameChannel: GameChannel;
   overlayRef: RefObject<HTMLDivElement>;
   muteSounds?: boolean;
 }
 
-const EMPTY_GAME_STATE = newGameState({ gameId: 0, myUserId: 0 });
+const EMPTY_GAME_STATE = newGameState(0);
 export const GameStateContext = createContext(EMPTY_GAME_STATE);
 
-export default function GameScene({ connection, lobbyState, gameId, gameOptions, gameChannel, overlayRef, muteSounds }: GameProps) {
-  const { loaded, state, selectorDispatch, gameLogs, gameError, clearGameError } = useGameState(gameChannel, gameId, lobbyState.myUserId, muteSounds ?? false);
+export default function GameScene({ connection, lobbyState, gameOptions, gameChannel, overlayRef, muteSounds }: GameProps) {
+  const { loaded, state, selectorDispatch, gameLogs, gameError, clearGameError } = useGameState(gameChannel, lobbyState.myUserId, muteSounds ?? false);
   const { table, selector } = state;
 
   const pocketRefs = useMapRef<PocketType, PocketRef>();

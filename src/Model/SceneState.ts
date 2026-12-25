@@ -1,6 +1,6 @@
 import { GameOptions } from "../Scenes/Game/Model/GameUpdate";
 import { createUnionReducer, Empty } from "../Utils/UnionUtils";
-import { ChatMessage, GameId, GameStarted, LobbyEntered, LobbyId, LobbyUserFlag, LobbyValue, UserId, UserValue } from "./ServerMessage";
+import { ChatMessage, GameId, LobbyEntered, LobbyId, LobbyUserFlag, LobbyValue, UserId, UserValue } from "./ServerMessage";
 
 export interface LobbyState {
     lobbyId: LobbyId;
@@ -31,7 +31,7 @@ export type SceneState = { error?: ErrorState } & (
     { type: 'loading', message: string } |
     { type: 'waiting_area', lobbies: LobbyValue[] } |
     { type: 'lobby', lobbyName: string, gameOptions: GameOptions, lobbyState: LobbyState } |
-    { type: 'game', lobbyName: string, gameOptions: GameOptions, lobbyState: LobbyState, gameId: GameId }
+    { type: 'game', lobbyName: string, gameOptions: GameOptions, lobbyState: LobbyState, gameId?: GameId }
 );
 
 export type SceneUpdate =
@@ -39,7 +39,8 @@ export type SceneUpdate =
     { gotoLoading: string } |
     { gotoWaitingArea: Empty } |
     { gotoLobby: LobbyEntered } |
-    { gotoGame: GameStarted } |
+    { gotoGame: Empty } |
+    { setGameId: GameId } |
     { setError: ErrorState | null } |
     { updateLobbies: LobbyValue } |
     { removeLobby: LobbyId } |
@@ -86,11 +87,17 @@ export const sceneReducer = createUnionReducer<SceneState, SceneUpdate>({
                 : newLobbyState(lobby_id, user_id)
         };
     },
-    gotoGame({ game_id }) {
+    gotoGame() {
         if (this.type !== 'lobby') {
             throw new Error('Invalid scene type for gotoGame: ' + this.type);
         }
-        return { ...this, type: 'game', gameId: game_id };
+        return { ...this, type: 'game' };
+    },
+    setGameId(gameId) {
+        if (this.type !== 'game') {
+            throw new Error('Invalid scene type for setGameId: ' + this.type);
+        }
+        return { ...this, gameId }
     },
     setError(error) {
         return { ...this, error: error ?? undefined };

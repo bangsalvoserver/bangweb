@@ -106,9 +106,12 @@ export default function useBangConnection() {
         game_update(update) {
             gameChannel.update(update);
         },
-        game_started({ game_id }) {
-            sceneDispatch({ gotoGame: { game_id } });
+        game_started() {
+            sceneDispatch({ gotoGame: {} });
         },
+        game_ended({ game_id }) {
+            sceneDispatch({ setGameId: game_id })
+        }
     })), [connection, settings, gameChannel]);
 
     const handleConnect = useEvent(() => {
