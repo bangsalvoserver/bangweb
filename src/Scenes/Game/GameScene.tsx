@@ -48,7 +48,7 @@ export interface GameProps {
 const EMPTY_GAME_STATE = newGameState(0);
 export const GameStateContext = createContext(EMPTY_GAME_STATE);
 
-export default function GameScene({ connection, lobbyState, gameOptions, gameChannel, overlayRef, muteSounds }: GameProps) {
+export default function GameScene({ connection, lobbyState, gameId, gameOptions, gameChannel, overlayRef, muteSounds }: GameProps) {
   const { loaded, state, selectorDispatch, gameLogs, gameError, clearGameError } = useGameState(gameChannel, lobbyState.myUserId, muteSounds ?? false);
   const { table, selector } = state;
 
@@ -196,6 +196,7 @@ export default function GameScene({ connection, lobbyState, gameOptions, gameCha
               <PromptView prompt={selector.prompt} selectorDispatch={selectorDispatch} />
               <CardChoiceView tracker={tracker} />
               <StatusBar
+                gameId={gameId}
                 gameError={gameError}
                 handleClearGameError={clearGameError}
                 handleReturnLobby={handleReturnLobby}
