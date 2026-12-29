@@ -15,6 +15,7 @@ export interface CardImage {
 export type CardAnimation =
     { type: 'none' } |
     { type: 'flipping', cardImage?: CardImage, backface?: CardImage } & Duration |
+    { type: 'fading', fadeIn: boolean } & Duration |
     { type: 'turning' } & Duration |
     { type: 'flash' } & Duration |
     { type: 'short_pause' };

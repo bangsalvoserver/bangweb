@@ -50,3 +50,13 @@
         box-shadow: 0px 0px 5px 5px yellow;
     }
 }
+
+.card-animation-fading {
+    animation-name: fade-card;
+}
+
+@keyframes fade-card {
+    to {
+        opacity: 0;
+    }
+}

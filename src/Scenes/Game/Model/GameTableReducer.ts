@@ -15,18 +15,27 @@ const gameTableReducer = createUnionReducer<GameTable, TableUpdate>({
     },
     
     /// Creates new cards and adds them in the specified pocket
-    add_cards ({ card_ids, pocket, player }) {
+    add_cards ({ card_ids, pocket, player, duration }) {
         const pocketRef = newPocketId(pocket, player);
         const [pockets, players] = addToPocket(this.pockets, this.players, pocketRef, card_ids.map(card => card.id));
         let newCards: CardRecord = { ...this.cards };
-        for (const { id, deck } of card_ids) {
-            newCards[id] = newCard(id, { deck }, pocketRef);
+        for (const value of card_ids) {
+            let card = newCard(value.id, 'order' in value ? getCardData(this, value.order) : { deck: value.deck }, pocketRef);
+            card.animation = { type: 'fading', fadeIn: true, duration };
+            newCards[value.id] = card;
         }
         return { ...this, cards: newCards, pockets, players };
     },
 
     /// Removes the specified cards
-    remove_cards ({ cards }) {
+    remove_cards ({ cards, duration }) {
+        return {
+            ...this,
+            cards: editByIds(this.cards, cards, card => setAnimation(card, { type: 'fading', fadeIn: false, duration }))
+        };
+    },
+
+    remove_cards_end ({ cards }) {
         // Groups cards by pocket
         // NOTE pockets are compared by identity in the map, this could be optimized
         const pocketCards = group(cards, id => getCard(this, id).pocket);

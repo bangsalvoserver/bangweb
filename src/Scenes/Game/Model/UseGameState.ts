@@ -114,10 +114,12 @@ export default function useGameState(gameChannel: GameChannel, myUserId: UserId,
         
             add_cards(update) {
                 tableDispatch({ add_cards: update });
+                delayDispatch(update.duration, () => tableDispatch({ cards_animation_end: update.card_ids.map(value => value.id) }));
             },
         
             remove_cards(update) {
                 tableDispatch({ remove_cards: update });
+                delayDispatch(update.duration, () => tableDispatch({ remove_cards_end: update }));
             },
         
             player_add(update) {

@@ -67,10 +67,7 @@ export interface PreloadAssets {
 }
 
 export interface AddCardsUpdate {
-    card_ids: {
-        id: CardId,
-        deck: DeckType
-    }[];
+    card_ids: ({ id: CardId, deck: DeckType } | { id: CardId, order: CardOrder })[];
     pocket: PocketType;
     player: PlayerId | null;
 }
@@ -266,8 +263,8 @@ export type GameOptions = Partial<{
 
 export type GameTableUpdate = 
     { add_card_data: CardDataUpdate } |
-    { add_cards: AddCardsUpdate } |
-    { remove_cards: RemoveCardsUpdate } |
+    { add_cards: AddCardsUpdate & Duration } |
+    { remove_cards: RemoveCardsUpdate & Duration } |
     { player_add: PlayerAddUpdate } |
     { player_order: PlayerOrderUpdate & Duration } |
     { player_hp: PlayerHpUpdate & Duration } |
@@ -290,6 +287,7 @@ export type GameTableUpdate =
 export type SyntheticTableUpdate =
     { player_order_end: PlayerOrderUpdate } |
     { player_animation_end: PlayerId } |
+    { remove_cards_end: RemoveCardsUpdate } |
     { move_card_end: MoveCardUpdate } |
     { deck_shuffled_end: DeckShuffledUpdate } |
     { card_animation_end: CardId } |

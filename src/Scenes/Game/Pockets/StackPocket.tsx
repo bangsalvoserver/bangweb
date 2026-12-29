@@ -28,10 +28,13 @@ export default function StackPocket({ pocketRef, cards, slice, showCount, classN
         getCardRect: () => position.current?.getPocketRect() ?? null
     }), []);
 
-    const numCards = countIf(cards, id => 
-        id !== CARD_SLOT_ID_FROM && id !== CARD_SLOT_ID_TO
-        && !isCardKnown(getCard(table, id))
-    );
+    const numCards = countIf(cards, id => {
+       if (id === CARD_SLOT_ID_FROM || id === CARD_SLOT_ID_TO) return false;
+       const card = getCard(table, id);
+       if (isCardKnown(card)) return false;
+       if (card.animation.type === 'fading') return false;
+       return true;
+    });
 
     const lastCard = cards.at(-1);
     const handleClickLastCard = lastCard && lastCard > 0 ? handleClickCard(getCard(table, lastCard)) : undefined;

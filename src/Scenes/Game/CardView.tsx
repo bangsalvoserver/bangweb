@@ -172,6 +172,17 @@ export default function CardView({ cardRef, card, showBackface }: CardProps) {
 
         classes.push('z-10', 'card-animation-flash');
         break;
+    case 'fading':
+        style = {
+            '--duration': card.animation.duration + 'ms'
+        } as CSSProperties;
+
+        classes.push('card-animation', 'card-animation-fading');
+        if (card.animation.fadeIn) {
+            classes.push('card-animation-reverse');
+        }
+
+        break;
     case 'short_pause':
         classes.push('z-10');
         break;
