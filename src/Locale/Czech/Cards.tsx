@@ -977,6 +977,16 @@ export const CARDS: CardRegistry = {
         descriptionClass: "character-description"
     },
 
+    // Crazy Greygory
+
+    CRAZY_GREYGORY: {
+        name: "Crazy Greygory",
+        hideTitle: true,
+        description: <>Na začátku svého tahu si můžeš náhodně vybrat 2 postavy ze základní hry, za něž momentálně nikdo nehraje. Získáš zvláštní schopnosti obou těchto postav.</>,
+        titleClass: "card-title character-title",
+        descriptionClass: "character-description"
+    },
+
     // Armed & Dangerous cards
 
     AL_PREACHER: {

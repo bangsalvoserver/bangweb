@@ -1077,6 +1077,16 @@ export const CARDS: CardRegistry = {
         descriptionClass: "character-description"
     },
 
+    // Crazy Greygory
+
+    CRAZY_GREYGORY: {
+        name: "Crazy Greygory",
+        hideTitle: true,
+        description: <>All'inizio del suo turno può pescare 2 personaggi a caso, senza limitazioni. Ha tutte le abilità dei personaggi pescati.</>,
+        titleClass: "card-title character-title",
+        descriptionClass: "character-description"
+    },
+
     // Armed & Dangerous characters
 
     AL_PREACHER: {

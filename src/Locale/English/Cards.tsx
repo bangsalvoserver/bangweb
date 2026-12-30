@@ -982,6 +982,16 @@ export const CARDS: CardRegistry = {
         descriptionClass: "character-description"
     },
 
+    // Crazy Greygory
+
+    CRAZY_GREYGORY: {
+        name: "Crazy Greygory",
+        hideTitle: true,
+        description: <>At the start of his turn, he may draw 2 characters at random, without limitation. He has all the abilities of the drawn characters.</>,
+        titleClass: "card-title character-title",
+        descriptionClass: "character-description"
+    },
+
     // Armed & Dangerous characters
 
     AL_PREACHER: {

@@ -975,6 +975,16 @@ export const CARDS: CardRegistry = {
         descriptionClass: "character-description"
     },
 
+    // Crazy Greygory
+
+    CRAZY_GREYGORY: {
+        name: "Crazy Greygory",
+        hideTitle: true,
+        description: <>A köröd elején húzhatsz 2 karakterkártyát. Mindkét karakter képességeivel rendelkezel.</>,
+        titleClass: "card-title character-title",
+        descriptionClass: "character-description"
+    },
+
     // Armed & Dangerous characters
 
     AL_PREACHER: {
